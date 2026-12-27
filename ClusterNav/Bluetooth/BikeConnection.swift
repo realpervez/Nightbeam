@@ -739,13 +739,14 @@ final class BikeConnection: NSObject {
         return pump
     }
 
-    /// Only Bajaj's colour dashboards have a playlist, favourites or recent calls.
+    /// Only Bajaj's colour dashboards have favourites (0910) or recent calls (0B10). A playlist channel (0510)
+    /// proves nothing: the one-colour Pulsar N160 has it too, and shows no arrow without the phone status.
     static func hasColourScreen(name: String?, characteristics: [CBUUID]) -> Bool {
         let name = name?.uppercased() ?? ""
         return name.contains("TFT") || name.contains("NS400") || characteristics.contains { colourOnly.contains($0) }
     }
 
-    private static let colourOnly = ["0510", "0910", "0B10"].map { CBUUID(string: "\($0)676E-6972-6565-6E69-676E4543544F") }
+    private static let colourOnly = ["0910", "0B10"].map { CBUUID(string: "\($0)676E-6972-6565-6E69-676E4543544F") }
 
     private func handleStateChange() {
         switch central.state {

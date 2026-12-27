@@ -102,6 +102,12 @@ struct OtherDashboardTests {
         #expect(!BikeConnection.hasColourScreen(name: "DOMINAR0000", characteristics: [music]) && !BikeConnection.hasColourScreen(name: nil, characteristics: []))
     }
 
+    /// The N160's one-colour dashboard has these channels, the playlist included (read on a bike, 27 Dec 2026).
+    @Test func theN160IsNotTakenForAColourBajaj() {
+        let channels = ["0110", "0210", "0310", "0410", "0510", "0A10"].map { CBUUID(string: "\($0)676E-6972-6565-6E69-676E4543544F") }
+        #expect(!BikeConnection.hasColourScreen(name: "PULSAR9798", characteristics: channels))
+    }
+
     private func model(_ defaults: UserDefaults) -> AppModel {
         AppModel(configuration: AppConfiguration(navigationProvider: .apple, googleAPIKey: nil, liveNavigationAuthorized: false,
                                                  provenStatusProfile: .legacy55),
