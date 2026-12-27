@@ -32,8 +32,6 @@ public struct GeneralStatusFields: Sendable, Equatable {
     /// Bench presets only; navigation always sends no call.
     public var callState: ClusterCallState
     public var callerName: String
-    /// Sends the name although there is no call. Whether a dashboard shows it then has to be tried.
-    public var namesWithoutCall = false
 
     public init(volume: Int = 5, batteryBars: Int = 3, signal: Int = 4, heartbeat: UInt8, phoneModel: String = "iPhone",
                 callState: ClusterCallState = .none, callerName: String = "") {
@@ -88,7 +86,7 @@ public enum GeneralStatusEncoder {
 
     private static func putCaller(_ fields: GeneralStatusFields, into b: inout [UInt8],
                                   flag: Int, length: Int, offset: Int, max: Int) {
-        guard fields.callState.showsCaller || fields.namesWithoutCall else { return }
+        guard fields.callState.showsCaller else { return }
         let name = utf8Prefix(cleaned(fields.callerName), maxBytes: max)
         guard !name.isEmpty else { return }
         b[flag] = 1

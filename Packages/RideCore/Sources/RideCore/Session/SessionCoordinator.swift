@@ -69,42 +69,22 @@ public enum DashboardOutput: Sendable, Equatable {
     case sending
 }
 
-/// What the call icon does while a notice borrows the caller name.
-public enum NoticeIcon: String, Sendable, CaseIterable {
-    /// No call at all, only the name.
-    case none
-    /// As in an answered call.
-    case steady
-    /// As in a call that rings.
-    case blinking
-
-    var callState: ClusterCallState {
-        switch self {
-        case .none: .none
-        case .steady: .active
-        case .blinking: .incoming
-        }
-    }
-}
-
 public struct PhoneStatus: Sendable, Equatable {
     public var volume: Int
     public var batteryBars: Int
     public var signal: Int
     /// Bench testing only: raw byte overrides applied after encoding.
     public var rawOverrides: [Int: UInt8]
-    /// Short text for the caller name, the only words this packet has room for.
+    /// Short text for the caller name, the only words this packet has room for. An N160 draws them
+    /// only for a ringing call, icon blinking: with no call it shows nothing, with an answered one a call timer.
     public var notice: String?
-    public var noticeIcon: NoticeIcon
 
-    public init(volume: Int = 5, batteryBars: Int = 3, signal: Int = 4, rawOverrides: [Int: UInt8] = [:], notice: String? = nil,
-                noticeIcon: NoticeIcon = .blinking) {
+    public init(volume: Int = 5, batteryBars: Int = 3, signal: Int = 4, rawOverrides: [Int: UInt8] = [:], notice: String? = nil) {
         self.volume = volume
         self.batteryBars = batteryBars
         self.signal = signal
         self.rawOverrides = rawOverrides
         self.notice = notice
-        self.noticeIcon = noticeIcon
     }
 }
 
@@ -573,11 +553,9 @@ public final class SessionCoordinator {
         }
         if driver == nil, let profile = statusProfile, !statusPaused,
            lastStatusSentAt.map({ now.duration(since: $0) >= configuration.statusInterval }) ?? true {
-            var fields = GeneralStatusFields(volume: phoneStatus.volume, batteryBars: phoneStatus.batteryBars,
+            let fields = GeneralStatusFields(volume: phoneStatus.volume, batteryBars: phoneStatus.batteryBars,
                                              signal: phoneStatus.signal, heartbeat: heartbeat.next(),
-                                             callState: phoneStatus.notice == nil ? .none : phoneStatus.noticeIcon.callState,
-                                             callerName: phoneStatus.notice ?? "")
-            fields.namesWithoutCall = phoneStatus.notice != nil
+                                             callState: phoneStatus.notice == nil ? .none : .incoming, callerName: phoneStatus.notice ?? "")
             let packet = GeneralStatusEncoder.encode(profile, fields)
             pump.submitStatus(phoneStatus.rawOverrides.isEmpty ? packet
                 : GeneralStatusEncoder.applying(phoneStatus.rawOverrides, to: packet, profile: profile))

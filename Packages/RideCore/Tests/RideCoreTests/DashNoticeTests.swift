@@ -71,25 +71,6 @@ struct DashNoticeTests {
         #expect(after[1] == 2 << 3 && after[20] == 0 && after[21] == 0)
     }
 
-    /// Same words each time; only what the dashboard is told about a call differs.
-    @Test(arguments: [(NoticeIcon.none, 0, 0, 1), (.steady, 3, 1, 0), (.blinking, 1, 0, 1)])
-    func theCallIconFollowsTheChoice(icon: NoticeIcon, state: UInt8, active: UInt8, noCall: UInt8) {
-        let clock = ManualClock()
-        let transport = FakeTransport()
-        let c = SessionCoordinator(clock: clock, configuration: SessionConfiguration(statusProfile: .legacy55))
-        c.linkReady(ClusterWritePump(transport: transport, clock: clock, link: ClusterLinkInfo(
-            navigationWriteMode: .withoutResponse, statusWriteMode: .withoutResponse, maximumWriteLength: 182)))
-        c.phoneStatus = PhoneStatus(batteryBars: 2, notice: "WA: Ammi", noticeIcon: icon)
-        c.sendStatusNow()
-        let shown = transport.writes.last!.bytes
-        #expect(shown.count == 55 && shown[1] == 2 << 3 | state && shown[3] == active && shown[4] == noCall)
-        #expect(shown[18] == 1 && shown[20] == 8 && Array(shown[21..<29]) == Array("WA: Ammi".utf8))
-        c.phoneStatus = PhoneStatus(batteryBars: 2, noticeIcon: icon)
-        c.sendStatusNow()
-        let after = transport.writes.last!.bytes
-        #expect(after[1] == 2 << 3 && after[3] == 0 && after[4] == 1 && after[18] == 0 && after[20] == 0 && after[21] == 0)
-    }
-
     @Test func batteryNewsComesOnceEach() {
         var watch = PhoneBatteryWatch()
         #expect(watch.update(percent: 35, charging: false) == nil)

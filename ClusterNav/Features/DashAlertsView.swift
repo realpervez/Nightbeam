@@ -23,13 +23,6 @@ struct DashAlertsView: View {
                         Label(blocked, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                             .accessibilityIdentifier("alertTestBlocked")
                     }
-                    Picker("Call icon with the text", selection: $alerts.icon) {
-                        Text("None").tag(NoticeIcon.none)
-                        Text("Steady").tag(NoticeIcon.steady)
-                        Text("Blinking").tag(NoticeIcon.blinking)
-                    }
-                    .onChange(of: alerts.icon) { tested = nil }
-                    .accessibilityIdentifier("alertIconPicker")
                     ForEach(Self.samples, id: \.self) { sample in
                         Button {
                             model.testDashText(sample)
@@ -45,7 +38,7 @@ struct DashAlertsView: View {
                 } header: {
                     Text("1. Try it parked")
                 } footer: {
-                    Text("Ignition on, engine off. The dash has room for words only where a caller's name goes, so an alert looks like a call to it. Choose None, tap WA: TEST and watch for six seconds. If no words appear, try Steady, then Blinking. Keep the first one that shows the words and then clears them, and turn on Show text on the dash.")
+                    Text("Ignition on, engine off. Tap WA: TEST and watch the dash for six seconds. If the words appear and then go away, turn on Show text on the dash. The call icon blinks with them: the dash shows words only as the name of a caller, while a call rings.")
                 }
 
                 Section {
