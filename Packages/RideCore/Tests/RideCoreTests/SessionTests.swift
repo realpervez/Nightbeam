@@ -293,6 +293,24 @@ struct SessionCoordinatorTests {
         #expect(plain.writes.allSatisfy { $0.channel == .navigation })
     }
 
+    @Test func statusIsSentEverySecond() {
+        let (c, pump) = makeCoordinator(profile: .legacy55)
+        c.linkReady(pump)
+        ack(pump)
+        ack(pump, .status)
+        func sent() -> Int { transport.writes.filter { $0.channel == .status }.count }
+        let before = sent()
+        clock.advance(by: .milliseconds(900))
+        c.tick()
+        #expect(sent() == before, "not before a second has passed")
+        for i in 1...3 {
+            clock.advance(by: i == 1 ? .milliseconds(100) : .seconds(1))
+            c.tick()
+            #expect(sent() == before + i)
+            ack(pump, .status)
+        }
+    }
+
     @Test func pausedStatusSendsNothingUntilResumed() {
         let (c, pump) = makeCoordinator(profile: .legacy55)
         c.linkReady(pump)

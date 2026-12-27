@@ -4,6 +4,7 @@ public struct SessionConfiguration: Sendable {
     /// Provisional watchdog; re-characterise against real SDK cadence before release.
     public var freshness: Duration
     public var navigationResendInterval: Duration
+    /// Every second, like the Android N160 app: this dash shows an arrow only after a phone status.
     public var statusInterval: Duration
     /// nil sends no status packets.
     public var statusProfile: GeneralStatusProfile?
@@ -13,7 +14,7 @@ public struct SessionConfiguration: Sendable {
     public init(
         freshness: Duration = .seconds(5),
         navigationResendInterval: Duration = .milliseconds(800),
-        statusInterval: Duration = .seconds(5),
+        statusInterval: Duration = .seconds(1),
         statusProfile: GeneralStatusProfile? = nil,
         roundaboutCalibration: RoundaboutCalibration = .n250,
         timeZone: TimeZone = .current

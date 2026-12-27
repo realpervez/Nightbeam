@@ -91,7 +91,7 @@ struct DiagnosticsView: View {
                     } header: {
                         Text("Phone status on dashboard")
                     } footer: {
-                        Text("Sends this phone's battery level every 5 s. Bajaj's one-colour dashboards get Legacy unless you choose something else; colour ones get nothing until you do. Keep the one that shows the battery correctly without errors. No call or message information is sent.")
+                        Text("Sends this phone's battery level every second. Bajaj's one-colour dashboards get Legacy unless you choose something else; colour ones get nothing until you do. Keep the one that shows the battery correctly without errors. No call or message information is sent.")
                     }
 
                     CustomStatusSection()
@@ -180,7 +180,7 @@ private struct CustomStatusSection: View {
         } footer: {
             Text(model.statusProfile == nil
                  ? "Choose a status packet type above first."
-                 : "Sent every 5 s while on. Raw bytes are written after encoding as offset=value (decimal or 0x hex); the V2 checksum is recomputed unless you set byte 88. Values reset when the app restarts.")
+                 : "Sent every second while on. Raw bytes are written after encoding as offset=value (decimal or 0x hex); the V2 checksum is recomputed unless you set byte 88. Values reset when the app restarts.")
         }
     }
 }
