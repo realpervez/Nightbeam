@@ -3,10 +3,10 @@
 # Usage: watch-for-stalls.sh <test log> <output folder>. Runs until it is stopped.
 log="$1"; out="$2"; count=0
 mkdir -p "$out"
-while sleep 20; do
+while sleep 4; do
   [ -f "$log" ] || continue
   quiet=$(( $(date +%s) - $(stat -f %m "$log") ))
-  [ "$quiet" -ge 90 ] && [ "$count" -lt 6 ] || continue
+  [ "$quiet" -ge 12 ] && [ "$count" -lt 12 ] || continue
   pid="$(pgrep -f 'ClusterNav\.app/ClusterNav( |$)' | head -1)"
   [ -n "$pid" ] || continue
   count=$((count + 1))
