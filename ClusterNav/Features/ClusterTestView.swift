@@ -75,7 +75,7 @@ struct ClusterTestView: View {
                 .buttonStyle(PillStyle())
                 .disabled(blocked != nil)
                 .accessibilityIdentifier("clusterTestClear")
-                Text("Each arrow stays for 30 seconds unless you send another. This page never sends calls or messages.")
+                Text("Each arrow stays for 30 seconds unless you send another. This page sends arrows only; text is tried under Alerts.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             .padding()

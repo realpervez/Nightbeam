@@ -30,6 +30,21 @@ struct RideHistoryView: View {
                 }
             }
 
+            if !looking {
+                Section {
+                    NavigationLink {
+                        FuelView()
+                    } label: {
+                        LabeledContent {
+                            Text(model.fuel.log.kilometresPerLitre.map { FuelView.number($0) + " km/l" } ?? "")
+                        } label: {
+                            Label("Fuel and mileage", systemImage: "fuelpump")
+                        }
+                    }
+                    .accessibilityIdentifier("fuelLink")
+                }
+            }
+
             if everything.rideCount > 0, !looking {
                 Section {
                     Picker("Period", selection: $period) {

@@ -30,6 +30,9 @@ struct AppDependencies {
     var parking: ParkingLocator
     var connectivity: Connectivity
     var mobileNetwork: @MainActor () -> MobileNetwork = { .fourth }
+    var battery: @MainActor () -> PhoneBattery? = { nil }
+    /// Asks for, and sends, iPhone notifications.
+    var notifies = false
     var publishWidgets: @MainActor (WidgetSnapshot) -> Void = { _ in }
     var groupTransport: @MainActor () -> GroupTransport = { WebSocketGroupTransport() }
 
@@ -40,7 +43,7 @@ struct AppDependencies {
                         liveActivities: true, activitySink: ActivityKitSink(),
                         bluetoothWaits: CBManager.authorization == .notDetermined,
                         parking: CoreLocationParkingLocator(), connectivity: PathConnectivity(),
-                        mobileNetwork: { network.current() }, publishWidgets: { snapshot in
+                        mobileNetwork: { network.current() }, battery: { .current() }, notifies: true, publishWidgets: { snapshot in
                             snapshot.save()
                             WidgetCenter.shared.reloadAllTimelines()
                         })

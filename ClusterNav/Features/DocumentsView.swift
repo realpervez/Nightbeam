@@ -32,6 +32,14 @@ struct DocumentsView: View {
                     Section { Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
                 Section {
+                    NavigationLink {
+                        RemindersView()
+                    } label: {
+                        Label("Expiry and service reminders", systemImage: "calendar.badge.clock")
+                    }
+                    .accessibilityIdentifier("remindersLink")
+                }
+                Section {
                     ForEach(BikeDocument.allCases) { document in
                         NavigationLink {
                             DocumentDetailView(document: document, store: store)

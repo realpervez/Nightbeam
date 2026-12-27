@@ -34,7 +34,7 @@ struct N160AppTests {
         #expect(MobileNetwork(technology: CTRadioAccessTechnologyNR).bars == 4)
 
         let connectivity = FakeConnectivity()
-        var dependencies = AppDependencies.virtual(ManualRideTimers(), connectivity: connectivity)
+        var dependencies = AppDependencies.virtual(ManualRideTimers(clock: ManualClock()), connectivity: connectivity)
         dependencies.mobileNetwork = { .fifth }
         let model = AppModel(defaults: UserDefaults(suiteName: UUID().uuidString)!, dependencies: dependencies)
         #expect(model.currentPhoneStatus().signal == 4)
@@ -59,6 +59,66 @@ struct N160AppTests {
         let (oldHistory, oldTracks) = stores(chosen)
         TripDefaults.turnOnOnce(history: oldHistory, tracks: oldTracks, defaults: chosen)
         #expect(!oldHistory.enabled && !oldTracks.enabled)
+    }
+
+    @Test func alertsFollowTheirSwitchesAndSpeakOnlyTheSender() throws {
+        let alerts = DashAlerts(defaults: try #require(UserDefaults(suiteName: UUID().uuidString)))
+        let now = SystemRideClock().now
+        var spoken: [String] = []
+        alerts.speak = { spoken.append($0.english) }
+        func arrive(linked: Bool = true) {
+            alerts.message(app: "WA", sender: "Ammi", text: "kab aa rahe ho", linked: linked, at: now, date: Date())
+        }
+        #expect(!alerts.showsText, "off until it was seen on the dash")
+        arrive()
+        #expect(alerts.text(at: now, held: false) == nil && spoken == ["WhatsApp from Ammi"])
+        alerts.showsText = true
+        arrive(linked: false)
+        #expect(alerts.text(at: now, held: false) == nil && alerts.last?.text == "WA: Ammi: kab aa rahe ho")
+        arrive()
+        #expect(alerts.text(at: now, held: false) == "WA: Ammi: kab aa rahe ho")
+        alerts.bikeLeft()
+        alerts.speaks = false
+        alerts.check(PhoneBattery(percent: 15, charging: false), at: now)
+        #expect(alerts.text(at: now, held: false) == "PHONE 15%" && spoken.count == 2)
+        alerts.bikeLeft()
+        alerts.battery = false
+        alerts.check(PhoneBattery(percent: 15, charging: true), at: now)
+        #expect(alerts.text(at: now, held: false) == nil)
+    }
+
+    @Test func fillsAreKeptAndTypedNumbersAreRead() throws {
+        let directory = folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = FuelLogStore(directory: directory)
+        func fill(_ day: Double, _ km: Double) -> FuelFill {
+            FuelFill(date: Date(timeIntervalSince1970: day * 86_400), odometer: km, litres: 8, pricePerLitre: 105, full: true)
+        }
+        #expect(store.add(fill(1, 3_000)) == nil && store.add(fill(2, 3_360)) == nil)
+        #expect(store.add(fill(3, 3_100)) != nil)
+        #expect(FuelLogStore(directory: directory).log.kilometresPerLitre == 45)
+        let india = Locale(identifier: "en_IN"), germany = Locale(identifier: "de_DE")
+        #expect(FuelView.value("3,120", locale: india) == 3_120 && FuelView.value("105.41", locale: india) == 105.41)
+        #expect(FuelView.value("105,41", locale: germany) == 105.41 && FuelView.value("", locale: india) == nil)
+    }
+
+    @Test func aDateIsRemindedAheadAndShownOnTheDashOnceADay() throws {
+        let directory = folder()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let reminders = BikeReminders(directory: directory, defaults: defaults, notifies: false)
+        let calendar = Calendar.current
+        let noon = try #require(calendar.date(bySettingHour: 12, minute: 0, second: 0, of: Date()))
+        func day(_ offset: Int) -> Date { calendar.date(byAdding: .day, value: offset, to: noon)! }
+        reminders.set(day(40), for: .insurance)
+        #expect(reminders.dashLine(now: noon) == nil)
+        reminders.set(day(5), for: .pollution)
+        #expect(reminders.dashLine(now: noon) == "PUC 5 DAYS")
+        #expect(reminders.dashLine(now: noon) == nil, "once a day")
+        #expect(reminders.dashLine(now: day(6)) == "PUC EXPIRED")
+        #expect(BikeReminders.alarms(for: day(40), now: noon).map(\.days) == [15, 3, 0])
+        #expect(BikeReminders.alarms(for: day(5), now: noon).map(\.days) == [3, 0])
+        #expect(BikeReminders(directory: directory, defaults: defaults, notifies: false).due.dates.count == 2)
     }
 
     @Test func everyTestArrowCanBeEncoded() {

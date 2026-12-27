@@ -296,6 +296,10 @@ final class AppModel {
     let setup: BikeSetupModel
     let routes: RouteLibrary
     let parked: ParkedBikeStore
+    let alerts: DashAlerts
+    let fuel: FuelLogStore
+    let reminders: BikeReminders
+    @ObservationIgnored private let battery: @MainActor () -> PhoneBattery?
     let group: GroupRide
     @ObservationIgnored private let connectivity: Connectivity
     @ObservationIgnored private let mobileNetwork: @MainActor () -> MobileNetwork
@@ -512,6 +516,10 @@ final class AppModel {
         tracks = RideTrackStore(directory: deps.storage, defaults: defaults)
         routes = RouteLibrary(directory: deps.storage)
         parked = ParkedBikeStore(directory: deps.storage, defaults: defaults)
+        alerts = DashAlerts(defaults: defaults)
+        fuel = FuelLogStore(directory: deps.storage)
+        reminders = BikeReminders(directory: deps.storage, defaults: defaults, notifies: deps.notifies)
+        battery = deps.battery
         parking = deps.parking
         connectivity = deps.connectivity
         mobileNetwork = deps.mobileNetwork
@@ -617,6 +625,10 @@ final class AppModel {
         group.savesEnergy = { [weak self] in self.map { $0.energySaving || $0.isHot } ?? false }
         group.speak = { [weak self] line in
             guard let self, speaksGroupNews else { return }
+            voice.announce(line)
+        }
+        alerts.speak = { [weak self] line in
+            guard let self, voice.isExternalOutput else { return }
             voice.announce(line)
         }
         if dependencies == nil {
@@ -2860,6 +2872,7 @@ final class AppModel {
         wakeAt = nil
         counters.wakes += 1
         fixture?.tick()
+        updateAlerts()
         coordinator.phoneStatus = customStatusEnabled ? customPhoneStatus : currentPhoneStatus()
         coordinator.tick()
         updateNavigationState()
@@ -2901,7 +2914,11 @@ final class AppModel {
                 parking.cancel()
                 locatingParkedBike = false
                 parked.bikeConnected()
+                alerts.bikeConnected()
+                if alerts.showsText, let line = reminders.dashLine(now: clock.wallNow) { alerts.papers(line, at: clock.now) }
             } else {
+                alerts.bikeLeft()
+                dashNotice = nil
                 bikeLeft()
             }
         }
@@ -3112,6 +3129,29 @@ final class AppModel {
         defaults.set(try? JSONEncoder().encode(favourites), forKey: Self.favouritesKey)
     }
 
+    // MARK: Alerts
+
+    @ObservationIgnored private var dashNotice: String?
+    /// Nothing covers the dash this close to a turn.
+    static let alertFreeMetres = 250
+
+    private func updateAlerts() {
+        guard bike.state.isReady, statusProfile != nil else { return }
+        alerts.check(battery(), at: clock.now)
+        let turnNear = isRiding && guidance?.step.map { $0.distanceMetres < Self.alertFreeMetres } ?? false
+        dashNotice = alerts.text(at: clock.now, held: coordinator.statusPaused || turnNear)
+    }
+
+    /// From the Shortcuts automation for WhatsApp.
+    func showMessage(app: String, sender: String, text: String) {
+        alerts.message(app: app, sender: sender, text: text, linked: bike.state.isReady, at: clock.now, date: clock.wallNow)
+    }
+
+    func testDashText(_ text: String) {
+        guard !diagnosticsLocked, bike.state.isReady, statusProfile != nil else { return }
+        alerts.test(text, at: clock.now)
+    }
+
     /// Real battery bars, media volume and kind of network for the status packet; battery has a
     /// default when unknown (simulator). Without internet there are no bars, as maps won't load.
     func currentPhoneStatus() -> PhoneStatus {
@@ -3120,7 +3160,8 @@ final class AppModel {
         return PhoneStatus(
             volume: Int((volume * 15).rounded()),
             batteryBars: level < 0 ? 3 : GeneralStatusFields.batteryBars(forLevel: Double(level)),
-            signal: connectivity.isOnline ? mobileNetwork().bars : 0
+            signal: connectivity.isOnline ? mobileNetwork().bars : 0,
+            notice: dashNotice
         )
     }
 

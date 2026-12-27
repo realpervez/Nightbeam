@@ -15,6 +15,13 @@ final class N160TabsUITests: XCTestCase {
         tabs.buttons["Cluster Link"].tap()
         XCTAssertTrue(app.navigationBars["Cluster Link"].waitForExistence(timeout: 10))
         keep(app, "1-cluster-link")
+        let alerts = app.buttons["dashAlertsLink"]
+        for _ in 0..<5 where !alerts.isHittable { app.swipeUp() }
+        alerts.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["alertTestBlocked"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["alertTest-WA: TEST"].isEnabled, "nothing can be sent without the bike")
+        keep(app, "1c-alerts")
+        app.navigationBars.buttons.firstMatch.tap()
         let test = app.buttons["clusterTestLink"]
         for _ in 0..<5 where !test.isHittable { app.swipeUp() }
         test.tap()
@@ -25,6 +32,15 @@ final class N160TabsUITests: XCTestCase {
         tabs.buttons["Trips"].tap()
         XCTAssertTrue(app.navigationBars["Trips"].waitForExistence(timeout: 10))
         keep(app, "3-trips")
+
+        app.buttons["fuelLink"].tap()
+        XCTAssertTrue(app.buttons["addFill"].waitForExistence(timeout: 10))
+        app.buttons["addFill"].tap()
+        XCTAssertTrue(app.textFields["fillOdometer"].waitForExistence(timeout: 10))
+        app.buttons["saveFill"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["fillProblem"].waitForExistence(timeout: 10))
+        keep(app, "3b-add-a-fill")
+        app.buttons["Cancel"].tap()
 
         tabs.buttons["Documents"].tap()
         let unlock = app.buttons["unlockDocuments"]

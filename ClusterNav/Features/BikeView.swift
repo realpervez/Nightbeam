@@ -132,6 +132,12 @@ struct BikeView: View {
 
                 Section {
                     NavigationLink {
+                        DashAlertsView()
+                    } label: {
+                        Label("Alerts: WhatsApp, battery, calls", systemImage: "bell.badge")
+                    }
+                    .accessibilityIdentifier("dashAlertsLink")
+                    NavigationLink {
                         ClusterTestView()
                     } label: {
                         Label("Test the dash", systemImage: "arrow.turn.up.right")

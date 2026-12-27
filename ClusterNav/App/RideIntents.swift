@@ -31,6 +31,29 @@ struct ConnectBikeIntent: AppIntent {
     }
 }
 
+/// For a Shortcuts automation on WhatsApp's notifications, the only way an app gets to know about them.
+struct DashMessageIntent: AppIntent {
+    static let title: LocalizedStringResource = "Show a message on my dash"
+    static let description = IntentDescription("Shows who a message is from on the bike's dashboard, and says it in the helmet.")
+
+    @Parameter(title: "Sender") var sender: String
+    @Parameter(title: "Message") var message: String?
+    @Parameter(title: "App", description: "The letters in front, such as WA.", default: "WA") var app: String
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Show \(\.$sender) on my dash") {
+            \.$message
+            \.$app
+        }
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        AppModel.shared.showMessage(app: app, sender: sender, text: message ?? "")
+        return .result()
+    }
+}
+
 struct SkipStopIntent: AppIntent {
     static let title: LocalizedStringResource = "Skip the next stop"
     static let description = IntentDescription("Leaves out the next stop and finds a route to whatever comes after it.")

@@ -75,12 +75,15 @@ public struct PhoneStatus: Sendable, Equatable {
     public var signal: Int
     /// Bench testing only: raw byte overrides applied after encoding.
     public var rawOverrides: [Int: UInt8]
+    /// Short text for the caller name, the only words this packet has room for; the call icon comes with it.
+    public var notice: String?
 
-    public init(volume: Int = 5, batteryBars: Int = 3, signal: Int = 4, rawOverrides: [Int: UInt8] = [:]) {
+    public init(volume: Int = 5, batteryBars: Int = 3, signal: Int = 4, rawOverrides: [Int: UInt8] = [:], notice: String? = nil) {
         self.volume = volume
         self.batteryBars = batteryBars
         self.signal = signal
         self.rawOverrides = rawOverrides
+        self.notice = notice
     }
 }
 
@@ -550,7 +553,8 @@ public final class SessionCoordinator {
         if driver == nil, let profile = statusProfile, !statusPaused,
            lastStatusSentAt.map({ now.duration(since: $0) >= configuration.statusInterval }) ?? true {
             let fields = GeneralStatusFields(volume: phoneStatus.volume, batteryBars: phoneStatus.batteryBars,
-                                             signal: phoneStatus.signal, heartbeat: heartbeat.next())
+                                             signal: phoneStatus.signal, heartbeat: heartbeat.next(),
+                                             callState: phoneStatus.notice == nil ? .none : .incoming, callerName: phoneStatus.notice ?? "")
             let packet = GeneralStatusEncoder.encode(profile, fields)
             pump.submitStatus(phoneStatus.rawOverrides.isEmpty ? packet
                 : GeneralStatusEncoder.applying(phoneStatus.rawOverrides, to: packet, profile: profile))

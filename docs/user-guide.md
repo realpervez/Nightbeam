@@ -103,6 +103,9 @@ Needs mobile data, and is not a way to call emergency services.
 - **Other dashboards.** Scan on the Bike tab as usual; the kind of dashboard is shown and marked experimental. A Tripper Pod shows a six-digit code the first time, which you type in. A TVS needs its model picked first. For a Honda, delete the phone pairing on its dashboard first; RoadSync has to be paired again to go back. A Hero keeps its last arrow if the phone stops. Run **Check this bike** while parked.
 - **A bike the app doesn't know.** **My dashboard isn't supported** reads its list of Bluetooth services, without sending anything, into a report you can share.
 - **Parked bike.** The Bike tab shows the last saved spot, with walking directions back to it. It is saved when the bike disconnects during a ride or with the app open. A link lost on the move saves where you next stop, and a spot you saved yourself at the same stop is kept; use **Save where it's parked** otherwise.
+- **Alerts.** **Cluster Link → Alerts** can show short text on a one-colour Bajaj dashboard (WhatsApp senders, low phone battery, charging, papers about to expire) and say it in the helmet. Text on the dashboard has not been confirmed on an N160 yet and is off until you have tried it there while parked. WhatsApp needs an automation in the Shortcuts app, on iOS 27 or later. No alert is shown during a call or within 250 m of a turn.
+- **Fuel and mileage.** In **Trips**, enter the odometer, litres or rupees, and price at each fill. Mileage is worked out between full tanks.
+- **Expiry and service.** In **Documents**, set the dates to be reminded 15 and 3 days before and on the day.
 - **Test tools.** For use while parked: a step-by-step bike check, a manual checklist, and a Bluetooth console for seeing what the dashboard really does. **Ride settings → Advanced → Show Diagnostics tab** opens the last two.
 
 ## History
