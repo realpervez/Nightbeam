@@ -62,7 +62,11 @@ struct N160AppTests {
     }
 
     @Test func alertsFollowTheirSwitchesAndSpeakOnlyTheSender() throws {
-        let alerts = DashAlerts(defaults: try #require(UserDefaults(suiteName: UUID().uuidString)))
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let alerts = DashAlerts(defaults: defaults)
+        #expect(alerts.icon == .blinking, "the one seen to show text")
+        alerts.icon = .steady
+        #expect(DashAlerts(defaults: defaults).icon == .steady)
         let now = SystemRideClock().now
         var spoken: [String] = []
         alerts.speak = { spoken.append($0.english) }

@@ -24,6 +24,8 @@ struct PhoneBattery: Equatable {
 final class DashAlerts {
     /// Off until the rider has seen the test text on their own dash.
     var showsText: Bool { didSet { defaults.set(showsText, forKey: "dashAlertsText") } }
+    /// Blinking is the one seen to show text; the others are for the rider to try.
+    var icon: NoticeIcon { didSet { defaults.set(icon.rawValue, forKey: "dashAlertsIcon") } }
     var messages: Bool { didSet { defaults.set(messages, forKey: "dashAlertsMessages") } }
     var battery: Bool { didSet { defaults.set(battery, forKey: "dashAlertsBattery") } }
     var speaks: Bool { didSet { defaults.set(speaks, forKey: "dashAlertsSpeak") } }
@@ -38,6 +40,7 @@ final class DashAlerts {
     init(defaults: UserDefaults) {
         self.defaults = defaults
         showsText = defaults.bool(forKey: "dashAlertsText")
+        icon = defaults.string(forKey: "dashAlertsIcon").flatMap(NoticeIcon.init) ?? .blinking
         messages = defaults.object(forKey: "dashAlertsMessages") as? Bool ?? true
         battery = defaults.object(forKey: "dashAlertsBattery") as? Bool ?? true
         speaks = defaults.object(forKey: "dashAlertsSpeak") as? Bool ?? true

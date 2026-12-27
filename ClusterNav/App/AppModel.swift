@@ -3176,7 +3176,8 @@ final class AppModel {
             volume: Int((volume * 15).rounded()),
             batteryBars: level < 0 ? 3 : GeneralStatusFields.batteryBars(forLevel: Double(level)),
             signal: connectivity.isOnline ? mobileNetwork().bars : 0,
-            notice: dashNotice
+            notice: dashNotice,
+            noticeIcon: alerts.icon
         )
     }
 
