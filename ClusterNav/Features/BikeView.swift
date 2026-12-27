@@ -16,7 +16,7 @@ struct BikeView: View {
         NavigationStack {
             List {
                 Section {
-                    ClusterHero(name: model.bike.rememberedBikeName, connected: model.bike.state.isReady)
+                    ClusterHero()
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
@@ -178,6 +178,8 @@ struct BikeView: View {
                 }
                 }
                 .listRowBackground(RideTheme.card)
+                Section { AppVersionLine() }
+                    .listRowBackground(Color.clear)
             }
             .rideListStyle()
             .animation(.snappy, value: model.bike.state)

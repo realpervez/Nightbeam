@@ -4,10 +4,10 @@ ClusterNav contains code that follows the projects below. Those parts keep the l
 
 ## n160tbt (look of the app)
 
-The colours, the tab layout, the dashboard test page and the picture of the bike (`n160-hero.jpg`) follow
+The colours, the tab layout and the dashboard test page follow
 n160tbt by hyderus (https://github.com/hyderus/n160tbt, commit 1072ff1686d2a30d0f105c1b78d56b8a7b2bec44).
 Its README states "MIT License. Developed for Bajaj Pulsar N160 USD riders." It has no separate licence file.
-The picture was recoloured here to the Brooklyn Black paint with red accents, and the app's accent changed to red.
+The app's accent was changed to red here. Its picture of the bike is no longer used; the blueprint is AI-made artwork.
 The MIT terms are the same as those printed under Ride Relay below.
 
 ## Ride Relay (protocol encoders)
