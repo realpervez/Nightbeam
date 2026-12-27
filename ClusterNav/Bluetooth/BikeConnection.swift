@@ -94,6 +94,7 @@ final class BikeConnection: NSObject {
     @ObservationIgnored private var scanTimeout: Task<Void, Never>?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
     @ObservationIgnored private var discoveryTimeout: Task<Void, Never>?
+    @ObservationIgnored private var staysAwake: Task<Void, Never>?
     @ObservationIgnored private var lifecycle = BikeLinkLifecycle()
 
     static let restoreIdentifier = "com.n250ride.cluster-central"
@@ -505,6 +506,7 @@ final class BikeConnection: NSObject {
     }
 
     private func tearDownLink(retire: Bool = true) {
+        staysAwake?.cancel()
         discoveryTimeout?.cancel()
         pairingTask?.cancel()
         handshake = nil
@@ -721,6 +723,21 @@ final class BikeConnection: NSObject {
         rememberColourScreen(Self.hasColourScreen(name: names.joined(separator: " "), characteristics: (navigation.service?.characteristics ?? []).map(\.uuid)))
         coordinator.blinksCloseTurns = !hasColourScreen
         installValidatedLink(transport, info: info)
+        stayAwakeWhilePaused(peripheral)
+    }
+
+    /// Behind the Lock Screen only Bluetooth events keep the app running, for about ten seconds each.
+    /// The answers to its writes do that, but during a call it writes nothing, and once asleep it would
+    /// never start again. Reading the signal strength asks the phone's own radio and sends the dash no message.
+    private func stayAwakeWhilePaused(_ target: CBPeripheral) {
+        staysAwake?.cancel()
+        staysAwake = Task { [weak self, weak target] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(4))
+                guard !Task.isCancelled, let self, let target, state.isReady else { return }
+                if coordinator.statusPaused { target.readRSSI() }
+            }
+        }
     }
 
     /// The write side of a validated link. Tests supply a recording transport here without starting the radio.
@@ -838,6 +855,9 @@ extension BikeConnection: CBCentralManagerDelegate {
 }
 
 extension BikeConnection: CBPeripheralDelegate {
+    /// Nothing to do: iOS only wakes the app for events it listens to.
+    nonisolated func peripheral(_ peripheral: CBPeripheral, didReadRSSI RSSI: NSNumber, error: Error?) {}
+
     nonisolated func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         let id = peripheral.identifier
         let failed = error != nil

@@ -118,11 +118,13 @@ struct BikeView: View {
 
                 if model.bike.rememberedBikeID != nil, model.bike.profile.id == .bajajOTC, !model.bike.hasColourScreen {
                     Section {
-                        Toggle("Phone battery on the dashboard", isOn: Binding(get: { model.statusProfile != nil },
+                        Toggle("Phone battery and network on the dashboard", isOn: Binding(get: { model.statusProfile != nil },
                                                                               set: { model.setStatusProfile($0 ? .legacy55 : nil) }))
                             .accessibilityIdentifier("phoneStatusToggle")
                     } footer: {
-                        Text("Turn it off if the dashboard shows it wrongly or keeps disconnecting. The signal beside it is always four bars, because iOS doesn't tell apps how strong it is.")
+                        TimelineView(.periodic(from: .now, by: 3)) { _ in
+                            Text("\(model.phoneStatusSummary) iOS doesn't tell apps how strong the signal is, so the bars show the kind: 4 is 5G, 3 is 4G, 2 is 3G, 1 is 2G, and 0 is no internet or service. Turn this off if the dashboard shows it wrongly or keeps disconnecting.")
+                        }
                     }
                 }
 

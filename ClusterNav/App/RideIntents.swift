@@ -14,6 +14,23 @@ struct RideStatusIntent: AppIntent {
     }
 }
 
+/// For a Shortcuts automation. iOS never wakes an app that was swiped away, but it does start one to run its action.
+struct ConnectBikeIntent: AppIntent {
+    static let title: LocalizedStringResource = "Connect to my bike"
+    static let description = IntentDescription("Starts the app in the background and connects to the bike you chose before.")
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        let bike = AppModel.shared.bike
+        // iOS gives an action about half a minute. A connection asked for stays asked for after that.
+        for _ in 0..<20 where !bike.state.isReady {
+            bike.connectRemembered()
+            try await Task.sleep(for: .seconds(1))
+        }
+        return .result()
+    }
+}
+
 struct SkipStopIntent: AppIntent {
     static let title: LocalizedStringResource = "Skip the next stop"
     static let description = IntentDescription("Leaves out the next stop and finds a route to whatever comes after it.")

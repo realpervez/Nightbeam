@@ -298,6 +298,7 @@ final class AppModel {
     let parked: ParkedBikeStore
     let group: GroupRide
     @ObservationIgnored private let connectivity: Connectivity
+    @ObservationIgnored private let mobileNetwork: @MainActor () -> MobileNetwork
     @ObservationIgnored private let publishWidgets: @MainActor (WidgetSnapshot) -> Void
     @ObservationIgnored private var published: WidgetSnapshot?
     /// A widget asked for a ride without a destination; the rider still has to say yes.
@@ -513,6 +514,7 @@ final class AppModel {
         parked = ParkedBikeStore(directory: deps.storage, defaults: defaults)
         parking = deps.parking
         connectivity = deps.connectivity
+        mobileNetwork = deps.mobileNetwork
         publishWidgets = deps.publishWidgets
         heldRoutes = HeldRoutes(directory: deps.storage, now: now)
         group = GroupRide(relayHost: configuration.groupRelayHost, transport: deps.groupTransport(), clock: clock,
@@ -2858,7 +2860,7 @@ final class AppModel {
         wakeAt = nil
         counters.wakes += 1
         fixture?.tick()
-        coordinator.phoneStatus = customStatusEnabled ? customPhoneStatus : Self.currentPhoneStatus()
+        coordinator.phoneStatus = customStatusEnabled ? customPhoneStatus : currentPhoneStatus()
         coordinator.tick()
         updateNavigationState()
         updateHealth()
@@ -3008,7 +3010,7 @@ final class AppModel {
 
     /// Sends the status packet now (with custom values when enabled).
     func sendStatusNow() {
-        coordinator.phoneStatus = customStatusEnabled ? customPhoneStatus : Self.currentPhoneStatus()
+        coordinator.phoneStatus = customStatusEnabled ? customPhoneStatus : currentPhoneStatus()
         coordinator.sendStatusNow()
     }
 
@@ -3110,14 +3112,23 @@ final class AppModel {
         defaults.set(try? JSONEncoder().encode(favourites), forKey: Self.favouritesKey)
     }
 
-    /// Real battery bars and media volume for the status packet; defaults when unknown (simulator).
-    static func currentPhoneStatus() -> PhoneStatus {
+    /// Real battery bars, media volume and kind of network for the status packet; battery has a
+    /// default when unknown (simulator). Without internet there are no bars, as maps won't load.
+    func currentPhoneStatus() -> PhoneStatus {
         let level = UIDevice.current.batteryLevel
         let volume = AVAudioSession.sharedInstance().outputVolume
         return PhoneStatus(
             volume: Int((volume * 15).rounded()),
-            batteryBars: level < 0 ? 3 : GeneralStatusFields.batteryBars(forLevel: Double(level))
+            batteryBars: level < 0 ? 3 : GeneralStatusFields.batteryBars(forLevel: Double(level)),
+            signal: connectivity.isOnline ? mobileNetwork().bars : 0
         )
+    }
+
+    /// What the dash is being told, to compare with what it shows.
+    var phoneStatusSummary: String {
+        let status = currentPhoneStatus()
+        let network = connectivity.isOnline ? mobileNetwork().label : "no internet"
+        return "Now sending: battery \(status.batteryBars) of 4 bars, network \(status.signal) of 4 bars (\(network))."
     }
 
     static func message(for denial: RouteRequestDenial) -> String {

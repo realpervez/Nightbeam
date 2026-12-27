@@ -1,3 +1,4 @@
+import CoreTelephony
 import Foundation
 import RideCore
 import Testing
@@ -23,6 +24,22 @@ struct N160AppTests {
         #expect(try reopened.url(.insurance, .front).resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
         reopened.delete(.insurance, .front)
         #expect(reopened.saved.isEmpty && reopened.data(.insurance, .front) == nil)
+    }
+
+    @Test func theDashGetsTheKindOfNetworkAndNoBarsWithoutInternet() {
+        #expect(MobileNetwork(technology: nil).bars == 0)
+        #expect(MobileNetwork(technology: CTRadioAccessTechnologyEdge).bars == 1)
+        #expect(MobileNetwork(technology: CTRadioAccessTechnologyWCDMA).bars == 2)
+        #expect(MobileNetwork(technology: CTRadioAccessTechnologyLTE).bars == 3)
+        #expect(MobileNetwork(technology: CTRadioAccessTechnologyNR).bars == 4)
+
+        let connectivity = FakeConnectivity()
+        var dependencies = AppDependencies.virtual(ManualRideTimers(), connectivity: connectivity)
+        dependencies.mobileNetwork = { .fifth }
+        let model = AppModel(defaults: UserDefaults(suiteName: UUID().uuidString)!, dependencies: dependencies)
+        #expect(model.currentPhoneStatus().signal == 4)
+        connectivity.set(false)
+        #expect(model.currentPhoneStatus().signal == 0)
     }
 
     @Test func tripsAreTurnedOnOnceAndAnEarlierChoiceStays() throws {
