@@ -366,6 +366,8 @@ final class AppModel {
     /// Injectable for tests; reads the app's Core Location authorisation.
     @ObservationIgnored var locationAuthorization: () -> CLAuthorizationStatus = { CLLocationManager().authorizationStatus }
     @ObservationIgnored lazy var askForLocation: () -> Void = { [locationManager] in locationManager.requestWhenInUseAuthorization() }
+    /// Injectable for tests; whether nobody can see the app now.
+    @ObservationIgnored var inBackground: () -> Bool = { UIApplication.shared.applicationState == .background }
     /// Injectable for tests; follows a short link's redirects.
     @ObservationIgnored var expandLink: (URL) async -> URL? = { await LinkExpander.expand($0) }
     /// Injectable for tests; the first place Apple Maps finds by this name.
@@ -1279,6 +1281,18 @@ final class AppModel {
         locateParkedBike(manual: true, orUse: nil)
     }
 
+    /// With "While Using", iOS gives no position when the bike is switched off behind a locked screen.
+    var parkingNeedsAlways: Bool { parked.automatic && locationAuthorization() == .authorizedWhenInUse }
+
+    /// False when iOS won't ask again, so only its Settings can change it.
+    func askForParkingInBackground() -> Bool {
+        let key = "askedForAlwaysLocation"
+        guard !defaults.bool(forKey: key) else { return false }
+        defaults.set(true, forKey: key)
+        locationManager.requestAlwaysAuthorization()
+        return true
+    }
+
     static let ridingMetresPerSecond = 3.0
     /// Faster than anyone walks away from a parked bike.
     static let walkingMetresPerSecond = 2.2
@@ -1326,11 +1340,12 @@ final class AppModel {
             parked.missed(manual: manual)
             return
         }
+        let refused = !manual && locationAuthorization() != .authorizedAlways && inBackground()
         locatingParkedBike = true
         parking.locate { [weak self] sample in
             guard let self else { return }
             locatingParkedBike = false
-            if let sample = sample ?? fallback { parked.save(sample, manual: manual) } else { parked.missed(manual: manual) }
+            if let sample = sample ?? fallback { parked.save(sample, manual: manual) } else { parked.missed(manual: manual, refused: refused) }
         }
     }
 

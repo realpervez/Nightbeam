@@ -103,6 +103,22 @@ struct SavedThingsTests {
         #expect(h.parking.pending == nil && !h.model.locatingParkedBike)
     }
 
+    @Test func aSpotMissedBehindALockedScreenNamesThePermission() {
+        h.model.locationAuthorization = { .authorizedWhenInUse }
+        h.model.inBackground = { true }
+        #expect(h.model.parkingNeedsAlways)
+        connect()
+        disconnect()
+        h.parking.pending?(nil)
+        #expect(h.model.parked.problem?.contains("in the background") == true)
+        h.model.locationAuthorization = { .authorizedAlways }
+        #expect(!h.model.parkingNeedsAlways)
+        connect()
+        disconnect()
+        h.parking.pending?(sample())
+        #expect(h.model.parked.spot?.coordinate == h.office && h.model.parked.problem == nil)
+    }
+
     @Test func automaticSavingCanBeTurnedOff() {
         h.model.parked.automatic = false
         connect()

@@ -71,8 +71,9 @@ final class N160TabsUITests: XCTestCase {
         XCTAssertTrue(map.waitForExistence(timeout: 10))
         let spot = map.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
         for _ in 0..<3 {
+            // A pinch uses the whole map, so a finger that starts wide lands on the tab bar below it.
             map.pinch(withScale: 2.5, velocity: 3)
-            map.pinch(withScale: 0.4, velocity: -3)
+            app.tabBars.buttons["Maps"].tap()
             spot.tap()
             spot.doubleTap()
             spot.press(forDuration: 0.05, thenDragTo: map.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.35)))

@@ -268,12 +268,12 @@ private enum ShortcutTarget: String, Identifiable {
     }
 }
 
-/// Asks its questions itself: a list shows nothing that is attached to a part scrolled out of sight.
+/// Asks about shortcuts itself: a list shows nothing that is attached to a part scrolled out of sight.
+/// A question with a keyboard belongs to the whole list instead, see `NameQuestion`.
 private struct FavouriteRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(NameQuestion.self) private var nameQuestion
     let favourite: Favourite
-    @State private var renaming = false
-    @State private var newLabel = ""
     @State private var replacing: ShortcutTarget?
 
     var body: some View {
@@ -300,11 +300,6 @@ private struct FavouriteRow: View {
             Button("Delete", role: .destructive) { model.deleteFavourite(favourite.id) }
             Button("Rename", action: rename)
         }
-        .alert("Rename favourite", isPresented: $renaming) {
-            TextField("Name", text: $newLabel)
-            Button("Save") { model.renameFavourite(favourite.id, to: newLabel) }
-            Button("Cancel", role: .cancel) {}
-        }
         .alert("Replace shortcut?", isPresented: Binding(get: { replacing != nil }, set: { if !$0 { replacing = nil } }),
                presenting: replacing) { target in
             Button("Replace \(target.title)", role: .destructive) { save(target) }
@@ -315,8 +310,9 @@ private struct FavouriteRow: View {
     }
 
     private func rename() {
-        newLabel = favourite.label
-        renaming = true
+        nameQuestion.ask("Rename favourite", current: favourite.label) { [model, id = favourite.id] in
+            model.renameFavourite(id, to: $0)
+        }
     }
 
     private func set(_ target: ShortcutTarget) {

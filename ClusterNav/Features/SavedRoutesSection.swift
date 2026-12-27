@@ -43,12 +43,10 @@ struct SavedRoutesSection: View {
     }
 }
 
-/// Asks for a new name itself, for the same reason as `FavouriteRow`.
 private struct SavedRouteRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(NameQuestion.self) private var nameQuestion
     let route: SavedRoute
-    @State private var renaming = false
-    @State private var newName = ""
 
     var body: some View {
         HStack {
@@ -80,18 +78,14 @@ private struct SavedRouteRow: View {
                     }
                 }
                 Button("Rename", systemImage: "pencil") {
-                    newName = route.name
-                    renaming = true
+                    nameQuestion.ask("Rename route", current: route.name) { [model, id = route.id] in
+                        model.routes.rename(id, to: $0)
+                    }
                 }
                 Button("Remove", systemImage: "trash", role: .destructive) { model.deleteRoute(route.id) }
             }
         }
         .buttonStyle(.borderless)
         .swipeActions { Button("Remove", role: .destructive) { model.deleteRoute(route.id) } }
-        .alert("Rename route", isPresented: $renaming) {
-            TextField("Name", text: $newName)
-            Button("Save") { model.routes.rename(route.id, to: newName) }
-            Button("Cancel", role: .cancel) {}
-        }
     }
 }

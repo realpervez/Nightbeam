@@ -48,11 +48,11 @@ jobs:
           codesign --force --sign - --entitlements build/app.entitlements "$APP/PlugIns/ClusterNavWidgets.appex"
           codesign --force --sign - --entitlements build/app.entitlements "$APP"
           mkdir -p build/Payload && cp -R "$APP" build/Payload/ && cd build
-          ipa="N160-Cluster-unsigned-${GITHUB_SHA::7}.ipa"
+          ipa="Nightbeam-unsigned-${GITHUB_SHA::7}.ipa"
           zip -qry "$ipa" Payload && shasum -a 256 "$ipa" | tee "$ipa.sha256"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: N160-Cluster-ipa
+          name: Nightbeam-ipa
           path: |
             build/*.ipa
             build/*.ipa.sha256
@@ -74,14 +74,17 @@ jobs:
         include:
           - { name: unit, only: "-only-testing:ClusterNavTests" }
           - { name: screens, only: "-only-testing:ClusterNavUITests/N160TabsUITests -only-testing:ClusterNavUITests/SmokeUITests" }
-          - { name: ui, only: "-only-testing:ClusterNavUITests -skip-testing:ClusterNavUITests/N160TabsUITests -skip-testing:ClusterNavUITests/SmokeUITests" }
+          # iOS shares the hand-off of a link only between apps signed by one team, and nothing is signed here.
+          - { name: ui, only: "-only-testing:ClusterNavUITests -skip-testing:ClusterNavUITests/N160TabsUITests -skip-testing:ClusterNavUITests/SmokeUITests -skip-testing:ClusterNavUITests/SimulationUITests/testSharedLinkFromAnotherProcessOpensConfirmation" }
     runs-on: macos-15-intel
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
       - *xcode
       - name: Test
+        # Shorter than the job, so a test that never ends still leaves its log.
+        timeout-minutes: 60
         run: |
           mkdir -p build
           udid="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; r=sorted((k for k in d if "iOS" in k and any(x["name"].startswith("iPhone") for x in d[k])), key=lambda k: [int(n) for n in k.split("iOS-")[1].split("-")]); print(next(x["udid"] for x in d[r[-1]] if x["name"].startswith("iPhone")))')"
@@ -93,10 +96,10 @@ jobs:
           grep -E "error:|✘|failed|Test run with|Executed" build/test.log | sort -u | head -60 || true
           [ $ok = 1 ]
       - name: Collect the pictures
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         run: xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/pictures || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         with:
           name: tests-${{ matrix.name }}
           path: |

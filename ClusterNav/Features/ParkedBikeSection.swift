@@ -5,6 +5,9 @@ import SwiftUI
 /// Where the bike was left, with a walk back to it.
 struct ParkedBikeSection: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
+    @State private var needsAlways = false
 
     var body: some View {
         @Bindable var parked = model.parked
@@ -55,11 +58,25 @@ struct ParkedBikeSection: View {
             }
             Toggle("Save automatically", isOn: $parked.automatic)
                 .accessibilityIdentifier("parkedBikeToggle")
+            if needsAlways {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("To save the spot with the phone locked or another app open, iOS needs Location set to Always.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Button("Allow Always", systemImage: "location.fill") {
+                        guard !model.askForParkingInBackground(), let settings = URL(string: UIApplication.openSettingsURLString) else { return }
+                        openURL(settings)
+                    }
+                    .accessibilityIdentifier("parkingAlwaysButton")
+                }
+            }
         } header: {
             Text("Parked bike")
         } footer: {
-            Text("Saves your position when the bike disconnects during a ride or with the app open. Only the latest spot is kept, on this phone.")
+            Text("Saves your position when the bike disconnects. Without Always, that works during a ride or with the app open. Only the latest spot is kept, on this phone.")
         }
+        // iOS's question and its Settings both leave the app for a moment.
+        .onChange(of: scenePhase, initial: true) { needsAlways = model.parkingNeedsAlways }
+        .onChange(of: parked.automatic) { needsAlways = model.parkingNeedsAlways }
     }
 
     private func detail(_ spot: ParkedSpot) -> String {

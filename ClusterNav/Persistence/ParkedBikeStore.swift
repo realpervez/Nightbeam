@@ -52,8 +52,11 @@ final class ParkedBikeStore {
         store(spot)
     }
 
-    func missed(manual: Bool) {
-        problem = manual ? "Couldn't get your position. Try again under open sky." : "Couldn't get your position when the bike disconnected."
+    /// `refused` when iOS gives no position to an app in the background.
+    func missed(manual: Bool, refused: Bool = false) {
+        problem = if manual { "Couldn't get your position. Try again under open sky." }
+            else if refused { "The bike disconnected with the app in the background, where iOS doesn't let it look up your position yet." }
+            else { "Couldn't get your position when the bike disconnected." }
     }
 
     func forget() {
@@ -108,10 +111,11 @@ final class CoreLocationParkingLocator: ParkingLocator {
         client.onAuthorizationDenied = { [weak self] in self?.finish() }
         // Before starting, which may answer at once.
         timeout = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(10))
+            try? await Task.sleep(for: .seconds(20))
             if !Task.isCancelled { self?.finish() }
         }
-        client.start(background: false)
+        // The bike is often switched off with the phone locked. iOS allows this start there only with "Always".
+        client.start(background: true)
     }
 
     func cancel() {

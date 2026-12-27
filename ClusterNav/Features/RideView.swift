@@ -115,6 +115,7 @@ struct RideView: View {
         .animation(reduceMotion ? nil : .snappy, value: model.stage)
         .animation(reduceMotion ? nil : .snappy, value: model.search.suggestions.count)
         .animation(reduceMotion ? nil : .snappy, value: model.selectedRouteID)
+        .asksForNames()
     }
 
     @ViewBuilder private var planningSections: some View {

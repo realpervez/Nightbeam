@@ -13,7 +13,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     # Every upload to App Store Connect needs a higher CURRENT_PROJECT_VERSION.
     MARKETING_VERSION: "1.5"
-    CURRENT_PROJECT_VERSION: "8"
+    CURRENT_PROJECT_VERSION: "9"
 packages:
   RideCore:
     path: Packages/RideCore
@@ -75,7 +75,7 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSBluetoothAlwaysUsageDescription: Nightbeam connects to your motorcycle's dashboard to show turn arrows, distance and arrival time there. Directions on the phone work without it.
         NSLocationWhenInUseUsageDescription: Nightbeam uses your location to find routes and give directions while you ride, with the phone locked too. If you use them, it also records rides, shares your position in a group ride, and remembers where you parked.
-        NSLocationAlwaysAndWhenInUseUsageDescription: Nightbeam keeps giving directions and updating your bike's dashboard while the phone is locked during a ride.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Nightbeam keeps giving directions and updating your bike's dashboard while the phone is locked during a ride, and saves where you parked when the bike is switched off with the phone locked.
         NSCameraUsageDescription: Nightbeam uses the camera to scan your bike's documents. They stay on this iPhone.
         NSFaceIDUsageDescription: Nightbeam uses Face ID to open your bike's documents.
         UIBackgroundModes: [bluetooth-central, location, audio]

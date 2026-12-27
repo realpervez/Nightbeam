@@ -479,7 +479,7 @@ final class RideTabUITests: XCTestCase {
         XCTAssertFalse(tabs.buttons["Diagnostics"].exists, "this launch starts with Diagnostics disabled")
         setDiagnostics(true, in: app)
         XCTAssertTrue(tabs.buttons["Diagnostics"].waitForExistence(timeout: 5))
-        XCTAssertEqual(tabs.buttons.count, 4)
+        XCTAssertEqual(tabs.buttons.count, 5)
 
         app.terminate()
         app.launchArguments = arguments // read back the choices saved by the test, not the launch override
