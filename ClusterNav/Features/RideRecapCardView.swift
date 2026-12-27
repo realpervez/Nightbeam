@@ -61,8 +61,8 @@ struct RideRecapCardView: View {
                 let side = min(geometry.size.width, geometry.size.height)
                 let line = path(side: side, offset: CGPoint(x: (geometry.size.width - side) / 2,
                                                            y: (geometry.size.height - side) / 2))
-                line.stroke(Color.cyan.opacity(0.25), style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
-                line.stroke(Color.cyan, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                line.stroke(Color.red.opacity(0.25), style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
+                line.stroke(Color.red, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
             }
             .padding(8)
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 10) {
@@ -166,6 +166,6 @@ struct RideRecapCardSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
         }
-        .tint(RideTheme.cobalt)
+        .tint(RideTheme.accent)
     }
 }

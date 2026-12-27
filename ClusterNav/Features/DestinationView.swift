@@ -69,7 +69,7 @@ struct DestinationPicker: View {
                     }
                     .labelStyle(.titleAndIcon)
                     .buttonBorderShape(.capsule)
-                    .tint(RideTheme.cobalt)
+                    .tint(RideTheme.accent)
                     .fixedSize()
                     .accessibilityIdentifier("pasteLinkButton")
                     Button {

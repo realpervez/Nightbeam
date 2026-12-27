@@ -13,8 +13,8 @@ struct ParkedBikeSection: View {
                 let location = CLLocationCoordinate2D(latitude: spot.coordinate.latitude, longitude: spot.coordinate.longitude)
                 Map(initialPosition: .region(MKCoordinateRegion(center: location, latitudinalMeters: 400,
                                                                 longitudinalMeters: 400))) {
-                    Marker("Your bike", systemImage: BikeSymbol.filled, coordinate: location).tint(RideTheme.cobalt)
-                    MapCircle(center: location, radius: spot.accuracy).foregroundStyle(RideTheme.cobalt.opacity(0.15))
+                    Marker("Your bike", systemImage: BikeSymbol.filled, coordinate: location).tint(RideTheme.accent)
+                    MapCircle(center: location, radius: spot.accuracy).foregroundStyle(RideTheme.accent.opacity(0.15))
                     UserAnnotation()
                 }
                 .id(spot.savedAt)

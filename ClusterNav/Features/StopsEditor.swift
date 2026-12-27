@@ -112,7 +112,7 @@ struct StopsEditor: View {
                     .accessibilityIdentifier("orderSaving")
                 Text(best.map { $0.label.isEmpty ? "Unnamed place" : $0.label }.joined(separator: ", "))
                     .font(.subheadline).foregroundStyle(.secondary)
-                Button { stops = best } label: { Text("Use this order").foregroundStyle(RideTheme.onCobalt) }
+                Button { stops = best } label: { Text("Use this order").foregroundStyle(RideTheme.onAccent) }
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("useOrderButton")
             }
@@ -127,7 +127,7 @@ struct StopsEditor: View {
     private func row(_ stop: RideDestination, at index: Int) -> some View {
         let name = stop.label.isEmpty ? "Unnamed place" : stop.label
         return HStack(spacing: 4) {
-            Image(systemName: "\(index + 1).circle.fill").font(.title3).foregroundStyle(RideTheme.cobalt)
+            Image(systemName: "\(index + 1).circle.fill").font(.title3).foregroundStyle(RideTheme.accent)
             Text(name).lineLimit(2).padding(.leading, 8)
             Spacer(minLength: 0)
             if index > 0 {
@@ -180,6 +180,6 @@ struct PreviewStopsSheet: View {
                     }
                 }
         }
-        .tint(RideTheme.cobalt)
+        .tint(RideTheme.accent)
     }
 }

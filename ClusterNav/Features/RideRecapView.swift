@@ -108,10 +108,10 @@ struct RideHistoryView: View {
                     Button { filter = choice } label: {
                         Text(choice.title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(filter == choice ? RideTheme.onCobalt : Color.primary)
+                            .foregroundStyle(filter == choice ? RideTheme.onAccent : Color.primary)
                             .padding(.horizontal, 16)
                             .frame(minHeight: 44)
-                            .background(filter == choice ? AnyShapeStyle(RideTheme.cobalt) : AnyShapeStyle(RideTheme.card), in: Capsule())
+                            .background(filter == choice ? AnyShapeStyle(RideTheme.accent) : AnyShapeStyle(RideTheme.card), in: Capsule())
                     }
                     .buttonStyle(PressStyle())
                     .accessibilityAddTraits(filter == choice ? .isSelected : [])
@@ -430,7 +430,7 @@ private struct RideHistorySettingsView: View {
                                     Text("Record GPS tracks")
                                 } icon: {
                                     Image(systemName: "location.circle.fill")
-                                        .foregroundStyle(RideTheme.cobalt)
+                                        .foregroundStyle(RideTheme.accent)
                                 }
                             }
                         .accessibilityIdentifier("trackRecordingToggle")

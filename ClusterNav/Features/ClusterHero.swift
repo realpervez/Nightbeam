@@ -11,13 +11,16 @@ struct ClusterHero: View {
     private static let build = "Build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")"
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
+        // The picture is an overlay, so its own width can't push the text out to the card's edge.
+        Color.black.overlay {
             if let picture = Self.picture {
                 Image(uiImage: picture).resizable().scaledToFill()
-            } else {
-                Color.black
             }
+        }
+        .overlay {
             LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .center, endPoint: .bottom)
+        }
+        .overlay(alignment: .bottomLeading) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(name ?? "Pulsar N160").font(.title2.weight(.black)).foregroundStyle(.white)
                 HStack(spacing: 6) {
@@ -26,13 +29,13 @@ struct ClusterHero: View {
                         .font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
                 }
             }
-            .padding(16)
+            .padding(.horizontal, 24).padding(.bottom, 20)
         }
         .overlay(alignment: .topTrailing) {
             Text(Self.build).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.85))
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .background(.black.opacity(0.45), in: Capsule())
-                .padding(12)
+                .padding(16)
         }
         .frame(height: 210)
         .frame(maxWidth: .infinity)

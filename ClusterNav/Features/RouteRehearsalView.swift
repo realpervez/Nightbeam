@@ -55,7 +55,7 @@ struct RouteRehearsalView: View {
                                     Image(systemName: TurnCard.symbol(for: step.maneuver))
                                         .font(.title3)
                                         .frame(width: 32)
-                                        .foregroundStyle(index == current ? RideTheme.cobalt : Color.secondary)
+                                        .foregroundStyle(index == current ? RideTheme.accent : Color.secondary)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(Self.title(step)).foregroundStyle(Color.primary)
                                         Text("After \(Format.distance(Double(step.distanceMetres)))")

@@ -54,13 +54,13 @@ struct ClusterTestView: View {
                             sent = sample.title
                         } label: {
                             VStack(spacing: 8) {
-                                Image(systemName: sample.symbol).font(.title2.weight(.bold)).foregroundStyle(RideTheme.cobalt)
+                                Image(systemName: sample.symbol).font(.title2.weight(.bold)).foregroundStyle(RideTheme.accent)
                                 Text(sample.title).font(.subheadline.weight(.semibold))
                                 Text(Format.distance(Double(sample.metres))).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                             }
                             .frame(maxWidth: .infinity, minHeight: 96)
                             .background(RideTheme.card, in: RoundedRectangle(cornerRadius: 18))
-                            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(sent == sample.title ? RideTheme.cobalt : RideTheme.cardEdge))
+                            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(sent == sample.title ? RideTheme.accent : RideTheme.cardEdge))
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(PressStyle())

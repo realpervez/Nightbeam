@@ -45,10 +45,10 @@ struct BikeView: View {
                         VStack(spacing: 12) {
                             Image(systemName: searching ? "antenna.radiowaves.left.and.right" : BikeSymbol.filled)
                                 .font(.system(size: 44, weight: .semibold))
-                                .foregroundStyle(searching ? RideTheme.cobalt : .orange)
+                                .foregroundStyle(searching ? RideTheme.accent : .orange)
                                 .symbolEffect(.variableColor.iterative, isActive: searching)
                                 .frame(width: 104, height: 104)
-                                .background((searching ? RideTheme.cobalt : .orange).opacity(0.14), in: Circle())
+                                .background((searching ? RideTheme.accent : .orange).opacity(0.14), in: Circle())
                             Text(LinkStatusRow.text(model.bike.state))
                                 .font(.title3.weight(.semibold))
                                 .multilineTextAlignment(.center)
@@ -348,7 +348,7 @@ private struct BikeSignalView: View {
                     HStack(alignment: .bottom, spacing: barWidth / 2) {
                         ForEach(1...4, id: \.self) { bar in
                             Capsule()
-                                .fill(bar <= count ? RideTheme.cobalt : Color.secondary.opacity(0.25))
+                                .fill(bar <= count ? RideTheme.accent : Color.secondary.opacity(0.25))
                                 .frame(width: barWidth, height: barWidth * CGFloat(bar + 1))
                         }
                     }

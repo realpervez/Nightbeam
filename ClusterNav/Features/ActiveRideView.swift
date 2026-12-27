@@ -92,7 +92,7 @@ struct ActiveRideView: View {
         HStack(alignment: .center, spacing: 16) {
             Image(systemName: turnSymbol ?? "exclamationmark.triangle.fill")
                 .font(.system(size: 46, weight: .bold))
-                .foregroundStyle(turnSymbol == nil || model.estimate != nil ? Color.orange : Color.cyan)
+                .foregroundStyle(turnSymbol == nil || model.estimate != nil ? Color.orange : Color.white)
                 .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
                 .frame(width: 60, height: 60)
                 .accessibilityHidden(true)
@@ -125,7 +125,7 @@ struct ActiveRideView: View {
                     VStack(spacing: 6) {
                         Image(systemName: turnSymbol ?? "exclamationmark.triangle.fill")
                             .font(.system(size: arrow * 0.86, weight: .heavy))
-                            .foregroundStyle(turnSymbol == nil || model.estimate != nil ? Color.orange : Color.cyan)
+                            .foregroundStyle(turnSymbol == nil || model.estimate != nil ? Color.orange : Color.white)
                             .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
                             .frame(height: arrow)
                             .accessibilityHidden(true)
@@ -194,7 +194,7 @@ struct ActiveRideView: View {
                 HStack(spacing: 10) {
                     fasterRouteButton(model.switchesToFasterRoutes ? "Cancel" : "Keep mine", fill: .white.opacity(0.16)) { model.declineFasterRoute() }
                         .accessibilityIdentifier("keepRouteButton")
-                    fasterRouteButton(model.switchesToFasterRoutes ? "Switch now" : "Switch", fill: RideTheme.cobalt, text: RideTheme.onCobalt) { model.takeFasterRoute() }
+                    fasterRouteButton(model.switchesToFasterRoutes ? "Switch now" : "Switch", fill: RideTheme.accent, text: RideTheme.onAccent) { model.takeFasterRoute() }
                         .accessibilityIdentifier("switchRouteButton")
                 }
                 .buttonStyle(PressStyle())
@@ -259,7 +259,7 @@ struct ActiveRideView: View {
         if let following = currentStep == nil ? nil : currentSnapshot?.followingStep {
             HStack(spacing: 8) {
                 Text("Then")
-                Image(systemName: TurnCard.symbol(for: following.maneuver)).foregroundStyle(.cyan)
+                Image(systemName: TurnCard.symbol(for: following.maneuver)).foregroundStyle(.white)
                 if following.distanceMetres >= 20 { Text("in \(Format.distance(Double(following.distanceMetres)))") }
             }
             .font(secondary.weight(.semibold))

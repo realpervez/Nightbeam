@@ -43,16 +43,16 @@ struct GlassGroup<Content: View>: View {
 struct RideBackdrop: View {
     @Environment(\.colorScheme) private var colorScheme
 
-    /// n160tbt's ambient colours: amber, sky and pink on cream, or cyan, amber and blue on near black.
+    /// Ambient colours after n160tbt's, in the app's red: amber, red and pink on cream, or red and amber on near black.
     var body: some View {
         let dark = colorScheme == .dark
         ZStack {
             LinearGradient(colors: dark ? [Color(red: 0.016, green: 0.024, blue: 0.039), Color(red: 0.035, green: 0.051, blue: 0.086)]
                                         : [Color(red: 0.973, green: 0.965, blue: 0.945), Color(red: 0.937, green: 0.918, blue: 0.878)],
                            startPoint: .topLeading, endPoint: .bottomTrailing)
-            glow(dark ? .cyan.opacity(0.20) : .yellow.opacity(0.20), at: UnitPoint(x: 0.15, y: 0.12))
-            glow(dark ? .orange.opacity(0.12) : .cyan.opacity(0.18), at: UnitPoint(x: 0.86, y: 0.22))
-            glow(dark ? .blue.opacity(0.16) : .pink.opacity(0.10), at: UnitPoint(x: 0.5, y: 0.85))
+            glow(dark ? .red.opacity(0.20) : .yellow.opacity(0.20), at: UnitPoint(x: 0.15, y: 0.12))
+            glow(dark ? .orange.opacity(0.12) : .red.opacity(0.10), at: UnitPoint(x: 0.86, y: 0.22))
+            glow(dark ? .red.opacity(0.12) : .pink.opacity(0.10), at: UnitPoint(x: 0.5, y: 0.85))
         }
         .ignoresSafeArea()
     }
@@ -120,9 +120,9 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.title3.weight(.bold))
-            .foregroundStyle(RideTheme.onCobalt)
+            .foregroundStyle(RideTheme.onAccent)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .background(RideTheme.cobalt.gradient, in: Capsule())
+            .background(RideTheme.accent.gradient, in: Capsule())
             .contentShape(Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.45)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)

@@ -2,13 +2,14 @@ import SwiftUI
 import UIKit
 
 enum RideTheme {
-    static let cobalt = Color(uiColor: UIColor { traits in
+    /// The red of a Brooklyn Black N160.
+    static let accent = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.13, green: 0.83, blue: 0.93, alpha: 1)
-            : UIColor(red: 0.05, green: 0.45, blue: 0.56, alpha: 1)
+            ? UIColor(red: 1, green: 0.33, blue: 0.33, alpha: 1)
+            : UIColor(red: 0.80, green: 0.10, blue: 0.13, alpha: 1)
     })
-    /// Text on cobalt.
-    static let onCobalt = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
+    /// Text on the accent.
+    static let onAccent = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
     /// Dark enough for white text.
     static let red = Color(red: 0.78, green: 0.13, blue: 0.16)
     /// Translucent card on a glass panel or the app backdrop.
@@ -144,7 +145,7 @@ struct RootView: View {
         .onChange(of: shortcutHandoff.ride) { _, _ in consumeShortcutsIfActive() }
         .onChange(of: model.spokenPlaces, initial: true) { _, _ in SavedPlaceAppShortcuts.updateAppShortcutParameters() }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-        .tint(RideTheme.cobalt)
+        .tint(RideTheme.accent)
         .preferredColorScheme(appearance.scheme)
     }
 

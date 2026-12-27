@@ -270,7 +270,7 @@ private struct RouteChoice: View {
                     HStack(alignment: .center, spacing: 12) {
                         Image(systemName: option.id == model.selectedRouteID ? "checkmark.circle.fill" : "circle")
                             .font(.title2)
-                            .foregroundStyle(option.id == model.selectedRouteID ? RideTheme.cobalt : .secondary)
+                            .foregroundStyle(option.id == model.selectedRouteID ? RideTheme.accent : .secondary)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(Format.duration(option.expectedSeconds))
                                 .font(.title3.weight(.semibold))
@@ -445,9 +445,9 @@ private struct ElevationSummary: View {
             }
             Chart(Array(profile.samples.enumerated()), id: \.offset) { index, height in
                 AreaMark(x: .value("Distance", index), yStart: .value("Lowest", floor), yEnd: .value("Height", height))
-                    .foregroundStyle(RideTheme.cobalt.opacity(0.25))
+                    .foregroundStyle(RideTheme.accent.opacity(0.25))
                 LineMark(x: .value("Distance", index), y: .value("Height", height))
-                    .foregroundStyle(RideTheme.cobalt)
+                    .foregroundStyle(RideTheme.accent)
             }
             .chartXAxis(.hidden)
             .chartYAxis(.hidden)
@@ -567,7 +567,7 @@ private struct PreRideReady: View {
                     GridRow {
                         ReadyIndicator(title: "Route", status: routeStatus, detail: routeDetail,
                                        symbol: routeReady ? "checkmark.circle.fill" : "exclamationmark.triangle.fill",
-                                       tint: routeReady ? RideTheme.cobalt : .orange, identifier: "readyRouteStatus")
+                                       tint: routeReady ? RideTheme.accent : .orange, identifier: "readyRouteStatus")
                         ReadyIndicator(title: "Position", status: positionStatus, detail: positionDetail,
                                        symbol: "location.circle", tint: .secondary, identifier: "readyPositionStatus")
                     }
@@ -577,7 +577,7 @@ private struct PreRideReady: View {
                                        tint: model.bike.state.isReady ? .green : .orange, identifier: "readyBikeStatus")
                         ReadyIndicator(title: "Audio", status: audioStatus, detail: audioDetail,
                                        symbol: model.voiceEnabled && model.voice.holdReason == nil ? "speaker.wave.2" : "speaker.slash",
-                                       tint: model.voiceEnabled && model.voice.holdReason == nil ? RideTheme.cobalt : .secondary,
+                                       tint: model.voiceEnabled && model.voice.holdReason == nil ? RideTheme.accent : .secondary,
                                        identifier: "readyAudioStatus")
                     }
                 }
@@ -585,12 +585,12 @@ private struct PreRideReady: View {
                 if expanded {
                     ReadyStatusRow(title: "Route", detail: routeDetail,
                                    systemImage: "point.topleft.down.curvedto.point.bottomright.up",
-                                   tint: routeReady ? RideTheme.cobalt : .orange)
+                                   tint: routeReady ? RideTheme.accent : .orange)
                     ReadyStatusRow(title: "Position", detail: positionDetail, systemImage: "location", tint: .secondary)
                     ReadyStatusRow(title: "Bike", detail: LinkStatusRow.text(model.bike.state), systemImage: BikeSymbol.outline,
                                    tint: model.bike.state.isReady ? .green : .orange)
                     ReadyStatusRow(title: "Helmet audio", detail: audioDetail, systemImage: "headphones",
-                                   tint: model.voiceEnabled && model.voice.holdReason == nil ? RideTheme.cobalt : .secondary)
+                                   tint: model.voiceEnabled && model.voice.holdReason == nil ? RideTheme.accent : .secondary)
                 }
             }
         }

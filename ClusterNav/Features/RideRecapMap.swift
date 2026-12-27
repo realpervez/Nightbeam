@@ -59,7 +59,7 @@ struct RideRecapMap: View {
                 ForEach(Array(geometry.segments.enumerated()), id: \.offset) { _, segment in
                     if segment.count > 1 {
                         MapPolyline(coordinates: segment)
-                            .stroke(RideTheme.cobalt, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                            .stroke(RideTheme.accent, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                     }
                 }
                 ForEach(Array(geometry.segments.enumerated()), id: \.offset) { index, segment in
@@ -67,7 +67,7 @@ struct RideRecapMap: View {
                        let point = segment.first {
                         Annotation("Visible recorded point", coordinate: point) {
                             Circle()
-                                .fill(RideTheme.cobalt)
+                                .fill(RideTheme.accent)
                                 .frame(width: 10, height: 10)
                                 .overlay(Circle().strokeBorder(.white, lineWidth: 2))
                         }
@@ -172,7 +172,7 @@ struct RideRecapMap: View {
             .font(.system(size: 11, weight: .bold))
             .foregroundStyle(.white)
             .frame(width: 28, height: 28)
-            .background(RideTheme.cobalt, in: Circle())
+            .background(RideTheme.accent, in: Circle())
             .overlay(Circle().strokeBorder(.white, lineWidth: 2))
             .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
     }
@@ -187,7 +187,7 @@ struct RideRecapMap: View {
     }
 
     private var pointAnchor: some View {
-        Circle().fill(RideTheme.cobalt).frame(width: 4, height: 4)
+        Circle().fill(RideTheme.accent).frame(width: 4, height: 4)
     }
 
     private func fitRoute() {

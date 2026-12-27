@@ -42,7 +42,7 @@ struct DocumentsView: View {
                                     Text(status(document)).font(.caption).foregroundStyle(.secondary)
                                 }
                             } icon: {
-                                Image(systemName: document.symbol).foregroundStyle(RideTheme.cobalt)
+                                Image(systemName: document.symbol).foregroundStyle(RideTheme.accent)
                             }
                             .padding(.vertical, 6)
                         }
@@ -59,7 +59,7 @@ struct DocumentsView: View {
 
     private var lock: some View {
         VStack(spacing: 16) {
-            Image(systemName: "lock.doc").font(.system(size: 52, weight: .semibold)).foregroundStyle(RideTheme.cobalt)
+            Image(systemName: "lock.doc").font(.system(size: 52, weight: .semibold)).foregroundStyle(RideTheme.accent)
             Text("Your bike's papers").font(.title2.weight(.bold))
             Text("Unlock with Face ID or your passcode.").foregroundStyle(.secondary)
             Button { Task { await unlock() } } label: { Text("Unlock") }

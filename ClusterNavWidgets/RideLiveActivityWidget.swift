@@ -211,7 +211,7 @@ private struct RideManeuverSymbol: View {
 
     var body: some View {
         Image(systemName: state.symbol)
-            .foregroundStyle(isLuminanceReduced ? Color.secondary : (state.warning ? Color.orange : Color.cyan))
+            .foregroundStyle(isLuminanceReduced ? Color.secondary : (state.warning ? Color.orange : Color.white))
     }
 }
 

@@ -22,10 +22,10 @@ struct GroupStrip: View {
                             .accessibilityLabel("Dismiss")
                         }
                     }
-                    .foregroundStyle(banner.urgent ? Color.white : RideTheme.onCobalt)
+                    .foregroundStyle(banner.urgent ? Color.white : Color(uiColor: .systemBackground))
                     .padding(.horizontal, 14)
                     .frame(minHeight: 48)
-                    .background(banner.urgent ? RideTheme.red : RideTheme.cobalt, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .background(banner.urgent ? RideTheme.red : Color(uiColor: .label), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                     .accessibilityIdentifier("groupBanner")
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -94,7 +94,7 @@ struct GroupSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .tint(RideTheme.cobalt)
+        .tint(RideTheme.accent)
         .onDisappear { group.offered = nil }
     }
 

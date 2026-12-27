@@ -59,7 +59,7 @@ struct ParkedBikeWidgetView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         default:
             VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: BikeSymbol.filled).font(.title).foregroundStyle(.blue)
+                Image(systemName: BikeSymbol.filled).font(.title).foregroundStyle(.red)
                 Spacer(minLength: 0)
                 Text("Parked").font(.headline)
                 age.font(.subheadline).foregroundStyle(.secondary)
@@ -168,7 +168,7 @@ struct QuickRideWidgetView: View {
             .widgetURL(target.url)
         default:
             VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: target.symbol).font(.title).foregroundStyle(.blue)
+                Image(systemName: target.symbol).font(.title).foregroundStyle(.red)
                 Spacer(minLength: 0)
                 Text(target.title).font(.headline)
                 Text(target.isSet(in: snapshot) ? "Tap to open" : "Not set yet").font(.subheadline).foregroundStyle(.secondary)
@@ -180,9 +180,9 @@ struct QuickRideWidgetView: View {
 
     private func tile(_ item: QuickTarget) -> some View {
         VStack(spacing: 8) {
-            Image(systemName: item.symbol).font(.title2).foregroundStyle(.blue)
+            Image(systemName: item.symbol).font(.title2).foregroundStyle(.red)
                 .frame(width: 54, height: 54)
-                .background(.blue.opacity(0.14), in: Circle())
+                .background(.red.opacity(0.14), in: Circle())
             Text(item.title).font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
