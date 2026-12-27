@@ -1,6 +1,6 @@
 # Third-party notices
 
-ClusterNav contains code that follows the projects below. Those parts keep the licences given here; everything else is under [ClusterNav's own licence](LICENSE.md).
+Nightbeam is built on ClusterNav by Dakuaisu and contains code that follows the projects below. Those parts keep the licences given here; everything else is under [ClusterNav's own licence](LICENSE.md).
 
 ## n160tbt (look of the app)
 

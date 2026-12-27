@@ -177,7 +177,7 @@ final class BikeSetupModel {
         case .parked:
             if let reason = host.diagnosticsLockReason { return message = reason }
         case .connect:
-            guard host.bike.state.isReady else { return message = "Connect to the bike on the Cluster Link tab first." }
+            guard host.bike.state.isReady else { return message = "Connect to the bike on the Garage tab first." }
             if case .ready(let info) = host.bike.state {
                 checkedBike = host.bike.rememberedBikeID
                 report.gatt = .pass

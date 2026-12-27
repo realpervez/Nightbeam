@@ -79,7 +79,7 @@ struct ReviewRegressionTests {
     // MARK: M1 Live Activity expiry
 
     @Test func m1StaleActivityUsesTheCurrentAppName() {
-        #expect(RideActivityAttributes.ContentState.stale.detail == "Open ClusterNav")
+        #expect(RideActivityAttributes.ContentState.stale.detail == "Open Nightbeam")
     }
 
     @Test func m1EqualContentStillRenewsTheStaleDate() async {

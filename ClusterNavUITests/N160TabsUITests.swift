@@ -12,8 +12,8 @@ final class N160TabsUITests: XCTestCase {
         XCTAssertTrue(tabs.waitForExistence(timeout: 20))
         keep(app, "2-maps")
 
-        tabs.buttons["Cluster Link"].tap()
-        XCTAssertTrue(app.navigationBars["Cluster Link"].waitForExistence(timeout: 10))
+        tabs.buttons["Garage"].tap()
+        XCTAssertTrue(app.navigationBars["Garage"].waitForExistence(timeout: 10))
         keep(app, "1-cluster-link")
         let alerts = app.buttons["dashAlertsLink"]
         for _ in 0..<5 where !alerts.isHittable { app.swipeUp() }

@@ -50,7 +50,7 @@ enum RideGPX {
         var xml = ""
         xml.reserveCapacity(512 + 240 * summary.pointCount)
         xml += """
-        <?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="ClusterNav" xmlns="http://www.topografix.com/GPX/1/1" xmlns:pv="urn:clusternav:gpx:1"><trk>
+        <?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Nightbeam" xmlns="http://www.topografix.com/GPX/1/1" xmlns:pv="urn:clusternav:gpx:1"><trk>
         """
         summary.append(to: &xml)
         for segment in track.segments where !segment.isEmpty {

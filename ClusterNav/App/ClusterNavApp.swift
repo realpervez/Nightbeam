@@ -153,7 +153,7 @@ struct RootView: View {
         @Bindable var model = model
         return TabView(selection: $model.selectedTab) {
             BikeView()
-                .tabItem { Label("Cluster Link", systemImage: "antenna.radiowaves.left.and.right") }
+                .tabItem { Label("Garage", systemImage: BikeSymbol.filled) }
                 .tag(AppModel.Tab.bike)
             RideView()
                 .tabItem { Label("Maps", systemImage: "location.north.line.fill") }

@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// A blueprint of the bike at the top of Cluster Link. Only its lines are in the picture, so it lies on
+/// A blueprint of the bike at the top of Garage. Only its lines are in the picture, so it lies on
 /// the page itself: light lines on dark, dark lines on light.
 struct ClusterHero: View {
     @Environment(\.colorScheme) private var colorScheme

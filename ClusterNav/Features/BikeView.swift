@@ -183,7 +183,7 @@ struct BikeView: View {
             }
             .rideListStyle()
             .animation(.snappy, value: model.bike.state)
-            .navigationTitle("Cluster Link")
+            .navigationTitle("Garage")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { AppearanceMenu() } }
         }
         .sensoryFeedback(.success, trigger: model.bike.state.isReady) { wasReady, isReady in

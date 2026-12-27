@@ -25,7 +25,7 @@ BACKGROUND MODES
 - Bluetooth: keeps the motorcycle's dashboard up to date during the ride.
 
 BLUETOOTH
-iOS asks for it only when the user looks for a motorcycle on the Bike tab. Without one there is nothing to connect to, and no other feature depends on it.
+iOS asks for it only when the user looks for a motorcycle on the Garage tab. Without one there is nothing to connect to, and no other feature depends on it.
 
 GROUP RIDES
 These need two phones with the app. One starts a group with the people button on the map, the other opens the invitation. Messages are end-to-end encrypted and pass through our own relay, which stores nothing.

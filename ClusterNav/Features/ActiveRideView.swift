@@ -325,7 +325,7 @@ struct ActiveRideView: View {
                 statusGlyph(BikeSymbol.filled, tint: model.bike.state.isReady ? .green : .orange)
             }
             .accessibilityLabel(LinkStatusRow.text(model.bike.state))
-            .accessibilityHint("Opens the Cluster Link tab")
+            .accessibilityHint("Opens the Garage tab")
             .accessibilityIdentifier("linkStatus")
 
             Button { showingDetails = true } label: {

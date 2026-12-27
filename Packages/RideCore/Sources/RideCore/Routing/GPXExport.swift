@@ -73,7 +73,7 @@ public enum GPXExport {
 
     private static func header(_ name: String) -> String {
         """
-        <?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="ClusterNav" xmlns="http://www.topografix.com/GPX/1/1" xmlns:cn="urn:clusternav:plan:1"><metadata><name>\(escaped(name))</name></metadata>
+        <?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Nightbeam" xmlns="http://www.topografix.com/GPX/1/1" xmlns:cn="urn:clusternav:plan:1"><metadata><name>\(escaped(name))</name></metadata>
         """
     }
 

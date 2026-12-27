@@ -160,7 +160,7 @@ struct RideSettingsView: View {
                         }
                         .accessibilityIdentifier("noticesLink")
                     } footer: {
-                        Text("ClusterNav may be used, changed and shared for non-commercial purposes only.")
+                        Text("Nightbeam is built on ClusterNav by Dakuaisu. It may be used, changed and shared for non-commercial purposes only.")
                     }
 
                     Section("Places") {

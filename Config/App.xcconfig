@@ -6,7 +6,7 @@ N250_DEVELOPMENT_TEAM =
 N250_GOOGLE_API_KEY =
 N250_LIVE_NAVIGATION_AUTHORIZED = NO
 // Phone battery and signal on Bajaj's one-colour dashboards: legacy55, v2_89, or empty for none.
-// legacy55 was seen working on two Pulsar N250s. Riders can turn it off on the Bike tab.
+// legacy55 was seen working on two Pulsar N250s. Riders can turn it off on the Garage tab.
 N250_STATUS_PROFILE = legacy55
 // Relay that passes group ride messages (relay/README.md). A group needs the same one on every phone; empty turns the feature off.
 N250_GROUP_RELAY_HOST = clusternav-relay.clusternav.workers.dev

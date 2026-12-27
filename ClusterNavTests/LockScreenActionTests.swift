@@ -30,7 +30,7 @@ struct LockScreenActionTests {
         #expect(h.spy.routeRequests == before + 1 && h.model.ride?.itinerary.stop?.label == "Tea", "a late tap leaves the next stop alone")
     }
 
-    /// Out of date, the card says "Guidance paused. Open ClusterNav".
+    /// Out of date, the card says "Guidance paused. Open Nightbeam".
     @Test func onlyADirectionGoesOutOfDate() async throws {
         let sink = FakeActivitySink(), h = RideHarness(activities: sink)
         h.startRide()

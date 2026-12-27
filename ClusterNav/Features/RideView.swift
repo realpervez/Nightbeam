@@ -215,7 +215,7 @@ private struct StatusChips: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(model.bike.state.isReady ? "Bike connected" : "Bike not connected")
-        .accessibilityHint("Opens the Cluster Link tab")
+        .accessibilityHint("Opens the Garage tab")
         .accessibilityIdentifier("linkStatus")
         if model.mode == .simulation {
             Chip(text: "Simulation", systemImage: "testtube.2", tint: .purple)

@@ -18,7 +18,7 @@ What the app can do and how to use it. To install it, see the [README](../README
 
 ## Your first ride
 
-1. While parked, close the bike maker's own app and disconnect other phones. Open **Bike → Scan for bike** and pick yours. Directions on the phone work without a bike too.
+1. While parked, close the bike maker's own app and disconnect other phones. Open **Garage → Scan for bike** and pick yours. Directions on the phone work without a bike too.
 2. On the **Ride** tab, search for a place and confirm it.
 3. Pick a route. In the preview, **Pre-Ride Ready** shows **Route**, **Position**, **Bike** and **Helmet audio**. Check them while parked.
 4. Tap **Start**. It checks your current position first. A missing bike or spoken directions being off don't block it.
@@ -33,7 +33,7 @@ To look around without riding, turn on **Ride settings → Advanced → Simulati
 - **Stops on the way.** A trip can have up to eight. Add them when confirming a destination or with **Add stops** in a live preview, and reorder or remove them before the ride. Each leg ends at its stop; continuing calculates a fresh route from where you are. A stop added during a ride comes next.
 - **Fuel, food or rest.** **Fuel, food or rest on the way** in the preview suggests places from Apple Maps, least added time first. During a ride, **Fuel, food or rest ahead** in the ride details does the same for the next 30 km. Not yet tried against live Apple Maps results.
 - **Shorter order of stops.** With two or more stops, **Find a shorter order** compares your order with the shortest one by road and shows the saving; nothing changes until you tap **Use this order**.
-- **Ride plans.** In the route preview, tap **Save as a ride plan** to keep the destination, its stops and the toll and highway choices together. Plans appear on the Ride tab; using one sets Avoid tolls and Avoid highways to the plan's choices and asks for a fresh route. The share button sends the places and choices as a file. A friend opens it in ClusterNav and finds it in their own plans; other apps see its places as a GPX route.
+- **Ride plans.** In the route preview, tap **Save as a ride plan** to keep the destination, its stops and the toll and highway choices together. Plans appear on the Maps tab; using one sets Avoid tolls and Avoid highways to the plan's choices and asks for a fresh route. The share button sends the places and choices as a file. A friend opens it in ClusterNav and finds it in their own plans; other apps see its places as a GPX route.
 
 ## Choosing a route
 
@@ -61,7 +61,7 @@ Routes are Apple's car routes, because Apple Maps has no motorcycle profile.
 ## Without signal or GPS
 
 - **Riding without signal.** Start with signal. The routes of the ride, later legs included, then stay on the phone until it ends, so **Continue** works at a stop without any. Off the route with no signal, the phone points the way back and gets a new route as soon as it can. A new Apple Maps destination always needs a connection. The map picture itself may be blank where it wasn't loaded before; Apple's terms don't allow an app to download it in advance. Not yet tried on the road.
-- **Places you ride to often.** Open a recorded ride in **History** and tap **Save as a route to ride again**, with or without at least 500 m at each end. It can be ridden with no connection, and if no route can be found to a place, your own routes that lead there are offered.
+- **Places you ride to often.** Open a recorded ride in **Trips** and tap **Save as a route to ride again**, with or without at least 500 m at each end. It can be ridden with no connection, and if no route can be found to a place, your own routes that lead there are offered.
 - **If the app was closed.** Turn on **Offer to resume interrupted rides** to also carry on after the app was closed with no signal.
 - **Gaps in GPS.** In a tunnel or underpass the phone estimates the distance to the next turn from your last speed, for up to about a minute, or three with no turn near. It is marked **Estimated, no GPS**, gives one early warning and never says "now". The dashboard and Lock Screen pause, because they can't show that a distance is a guess. Slow traffic makes the estimate run ahead of you. Not yet tried on the road.
 
@@ -70,11 +70,11 @@ Routes are Apple's car routes, because Apple Maps has no motorcycle profile.
 - **Live Activity.** The current turn, on the Lock Screen and in the Dynamic Island on supported devices. On a ride without a destination it shows distance, time and recording.
 - **Its buttons.** A no-entry button for a blocked road (the next 500 m) and, with a stop ahead, one to skip it. The answer is spoken. iOS ignores these buttons on a locked phone until Face ID or the passcode has unlocked it; Siri's "Road blocked" and "Skip the next stop" don't need that. Not yet tried on a phone.
 - **Widgets.** When you left your bike, and one tap to Home, Work, your group or **Just ride**, on the Home Screen and Lock Screen.
-- **Siri.** "Ride home in ClusterNav" or "Ride to" Home, Work or a favourite finds the fastest route and starts. "Ride somewhere in ClusterNav" asks where to and only shows the route, because a name can be misheard or match another place. "Just ride", "Road blocked", "Find fuel", "End ride", "Ride status", "Skip the next stop" and "Message my group" work too, each followed by "in ClusterNav". The ones for use during a ride answer without opening the app. iOS allows ten such phrases for one app; previewing a route and finding the parked bike are still there as actions in the Shortcuts app. Not yet tried with a headset on the road.
+- **Siri.** "Ride home in Nightbeam" or "Ride to" Home, Work or a favourite finds the fastest route and starts. "Ride somewhere in Nightbeam" asks where to and only shows the route, because a name can be misheard or match another place. "Just ride", "Road blocked", "Find fuel", "End ride", "Ride status", "Skip the next stop" and "Message my group" work too, each followed by "in Nightbeam". The ones for use during a ride answer without opening the app. iOS allows ten such phrases for one app; previewing a route and finding the parked bike are still there as actions in the Shortcuts app. Not yet tried with a headset on the road.
 
 ## GPX routes
 
-Tap **Import a GPX file** on the Ride tab, or open a `.gpx` file from Files. Tap the saved route to preview it, with its climb when the file has heights.
+Tap **Import a GPX file** on the Maps tab, or open a `.gpx` file from Files. Tap the saved route to preview it, with its climb when the file has heights.
 
 - **Turns** are worked out from the shape of the line, so there are no road names. Files with only a few points far apart are refused because they don't show which roads to take.
 - **Joining it.** Away from the line, Apple Maps gives directions to it. **Join at the nearest point** skips the part before you. Without a connection, start anyway: the phone shows how far away the route is and in which direction, and turns begin when you reach it.
@@ -86,11 +86,11 @@ Not yet tried on the road.
 
 ## Just ride
 
-Tap **Just ride** on the Ride tab for a ride without a destination: live speed, time, distance, altitude, the map and your group. The dashboard shows no arrows. If recording is off you are asked about it first; afterwards the ride opens in History. If the app is closed during one, what was recorded is kept as an incomplete track, but the ride can't be resumed.
+Tap **Just ride** on the Maps tab for a ride without a destination: live speed, time, distance, altitude, the map and your group. The dashboard shows no arrows. If recording is off you are asked about it first; afterwards the ride opens in History. If the app is closed during one, what was recorded is kept as an incomplete track, but the ride can't be resumed.
 
 ## Group rides
 
-- **Start.** Tap the people button on the map, enter your name, and start a group; friends scan the QR code or open the link. They need ClusterNav too, newer than v1.0. If you build the app with [your own relay](../relay/README.md), everyone in the group needs that build.
+- **Start.** Tap the people button on the map, enter your name, and start a group; friends scan the QR code or open the link. They need Nightbeam or ClusterNav too, newer than v1.0. If you build the app with [your own relay](../relay/README.md), everyone in the group needs that build.
 - **On the map.** Friends are arrows, with how far ahead or behind they are. Coloured arrows at the edge of the map point to friends outside it.
 - **Messages.** One tap sends one, such as **Fuel stop** or **Wait for me**. It says **Sent** once the relay has it, not when a friend has read it. **Need help** keeps being sent for ten minutes. You can also set a meeting point.
 - **Routes and roles.** **Share my route with the group** offers your destination and stops (not GPX lines); friends tap **Follow** to use them. Pick Lead or Sweep under **My place**, and how far apart is worth a warning.
@@ -100,17 +100,17 @@ Needs mobile data, and is not a way to call emergency services.
 
 ## Your bike
 
-- **Other dashboards.** Scan on the Bike tab as usual; the kind of dashboard is shown and marked experimental. A Tripper Pod shows a six-digit code the first time, which you type in. A TVS needs its model picked first. For a Honda, delete the phone pairing on its dashboard first; RoadSync has to be paired again to go back. A Hero keeps its last arrow if the phone stops. Run **Check this bike** while parked.
+- **Other dashboards.** Scan on the Garage tab as usual; the kind of dashboard is shown and marked experimental. A Tripper Pod shows a six-digit code the first time, which you type in. A TVS needs its model picked first. For a Honda, delete the phone pairing on its dashboard first; RoadSync has to be paired again to go back. A Hero keeps its last arrow if the phone stops. Run **Check this bike** while parked.
 - **A bike the app doesn't know.** **My dashboard isn't supported** reads its list of Bluetooth services, without sending anything, into a report you can share.
-- **Parked bike.** The Bike tab shows the last saved spot, with walking directions back to it. It is saved when the bike disconnects during a ride or with the app open. To save it with the phone locked or another app open as well, tap **Allow Always** there. A link lost on the move saves where you next stop, and a spot you saved yourself at the same stop is kept; use **Save where it's parked** otherwise.
-- **Alerts.** **Cluster Link → Alerts** can show short text on a one-colour Bajaj dashboard (WhatsApp senders, low phone battery, charging, papers about to expire) and say it in the helmet. Text on the dashboard has not been confirmed on an N160 yet and is off until you have tried it there while parked. WhatsApp needs an automation in the Shortcuts app, on iOS 27 or later. No alert is shown during a call or within 250 m of a turn.
+- **Parked bike.** The Garage tab shows the last saved spot, with walking directions back to it. It is saved when the bike disconnects during a ride or with the app open. To save it with the phone locked or another app open as well, tap **Allow Always** there. A link lost on the move saves where you next stop, and a spot you saved yourself at the same stop is kept; use **Save where it's parked** otherwise.
+- **Alerts.** **Garage → Alerts** can show short text on a one-colour Bajaj dashboard (WhatsApp senders, low phone battery, charging, papers about to expire) and say it in the helmet. Text on the dashboard has not been confirmed on an N160 yet and is off until you have tried it there while parked. WhatsApp needs an automation in the Shortcuts app, on iOS 27 or later. No alert is shown during a call or within 250 m of a turn.
 - **Fuel and mileage.** In **Trips**, enter the odometer, litres or rupees, and price at each fill. Mileage is worked out between full tanks.
 - **Expiry and service.** In **Documents**, set the dates to be reminded 15 and 3 days before and on the day.
 - **Test tools.** For use while parked: a step-by-step bike check, a manual checklist, and a Bluetooth console for seeing what the dashboard really does. **Ride settings → Advanced → Show Diagnostics tab** opens the last two.
 
 ## History
 
-- **Turning it on.** On the **History** tab, tap the gear to open **History settings** and turn on **Keep ride history** or **Record GPS tracks** before a new ride. Both are off by default and work independently. A ride ended within a minute is not kept. One list groups rides by day, newest first, whether a ride has a summary, a track or both.
+- **Turning it on.** On the **Trips** tab, tap the gear to open **History settings** and turn on **Keep ride history** or **Record GPS tracks** before a new ride. Both are off by default and work independently. A ride ended within a minute is not kept. One list groups rides by day, newest first, whether a ride has a summary, a track or both.
 - **Finding rides.** Search by destination or date, or show only routes, group rides or free rides. **All time** adds up everything since this was introduced, including rides whose summaries have been removed because of their age. Destinations are kept by name; turn off **Remember destinations** in History settings to leave them out and remove those saved.
 - **Ride details.** Open a ride with a track and tap **Export GPX** to preview and share it. The default preview hides 500 to 750 m around each endpoint, with a wider trim for uncertain GPS fixes. How much differs from ride to ride, so that several rides together don't show where they began. Deleting a track doesn't delete exported copies.
 - **Ride picture.** In a ride with a track, **Share as a picture** makes an image with the date, totals and the shape of the route. It leaves out the start and end unless you say otherwise, and has no map or place names.
@@ -118,7 +118,7 @@ Needs mobile data, and is not a way to call emergency services.
 
 ## Privacy and problems
 
-- **What is kept.** Ride history, GPS tracks and ride recovery are each opt-in, stored on the phone only, and left out of backups. The latest parked spot is saved by default, on the phone only; turn it off or forget it on the Bike tab. The [privacy policy](privacy.html) lists what leaves the phone and when.
+- **What is kept.** Ride history, GPS tracks and ride recovery are each opt-in, stored on the phone only, and left out of backups. The latest parked spot is saved by default, on the phone only; turn it off or forget it on the Garage tab. The [privacy policy](privacy.html) lists what leaves the phone and when.
 - **Diagnostic log.** If something goes wrong on a ride, **Ride settings → Share diagnostic log** saves the app's recent events as a text file, without locations, road names or people. Share it before closing the app.
 
 ## Limits
@@ -126,7 +126,7 @@ Needs mobile data, and is not a way to call emergency services.
 - Locked-screen and background operation on a physical device remain unverified. Declared background modes and simulator behaviour are not proof of reliability on the road.
 - Road reliability is not validated and six-hour endurance has not been verified. Do bike checks while parked.
 - Cluster timeout after disconnection remains unverified on the N250. The phone's battery is shown on one-colour Bajaj dashboards only; the bars beside it show the kind of network (4 for 5G, 3 for 4G, 2 for 3G, 1 for 2G, 0 without internet or service), because iOS doesn't tell apps the signal strength.
-- A bike that goes out of reach is reconnected by iOS when it is back in range, until you tap **Bike → Disconnect**. After about 100 failed connections in a row the app gives up until you open it again, start a ride or tap **Connect**.
+- A bike that goes out of reach is reconnected by iOS when it is back in range, until you tap **Garage → Disconnect**. After about 100 failed connections in a row the app gives up until you open it again, start a ride or tap **Connect**.
 - Real helmet or earphone voice output and sharing from another app's Share sheet still need device testing.
 - The arrival time is Apple's route time scaled by the remaining distance. It is refreshed about every five minutes when Apple's answers include the road you are on, but not on GPX routes or without a connection.
 - Right-hand traffic is new and has been checked against real Apple Maps routes, but not ridden. With the wrong driving side set, roundabout exits can point the wrong way.

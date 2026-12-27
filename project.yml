@@ -13,7 +13,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     # Every upload to App Store Connect needs a higher CURRENT_PROJECT_VERSION.
     MARKETING_VERSION: "1.5"
-    CURRENT_PROJECT_VERSION: "10"
+    CURRENT_PROJECT_VERSION: "11"
 packages:
   RideCore:
     path: Packages/RideCore

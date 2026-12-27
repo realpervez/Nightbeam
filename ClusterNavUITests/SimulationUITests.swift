@@ -328,7 +328,7 @@ final class SimulationUITests: XCTestCase {
     }
 
     func testBikeCheckWaitsForTheBikeAndTheRider() {
-        app.buttons["Cluster Link"].tap()
+        app.buttons["Garage"].tap()
         let link = app.buttons["bikeSetupLink"]
         XCTAssertTrue(reveal(link))
         link.tap()
@@ -336,7 +336,7 @@ final class SimulationUITests: XCTestCase {
         app.buttons["setupNext"].tap()
         XCTAssertTrue(app.staticTexts["Step 2 of 9: Connect"].waitForExistence(timeout: 5))
         app.buttons["setupNext"].tap()
-        XCTAssertTrue(app.staticTexts["Connect to the bike on the Cluster Link tab first."].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["Connect to the bike on the Garage tab first."].waitForExistence(timeout: 5),
                       "no step is skipped without a connected bike")
     }
 
@@ -471,7 +471,7 @@ final class RideTabUITests: XCTestCase {
         let tabs = app.tabBars.firstMatch
         XCTAssertTrue(tabs.waitForExistence(timeout: 5))
         XCTAssertTrue(tabs.buttons["Maps"].exists)
-        XCTAssertTrue(tabs.buttons["Cluster Link"].exists)
+        XCTAssertTrue(tabs.buttons["Garage"].exists)
         XCTAssertTrue(tabs.buttons["Trips"].exists)
         XCTAssertFalse(tabs.buttons["Map"].exists, "The map is embedded in Ride")
         XCTAssertTrue(tabs.buttons["Documents"].exists)
