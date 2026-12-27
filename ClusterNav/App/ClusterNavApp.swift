@@ -30,23 +30,29 @@ enum ClusterNavMain {
     }
 }
 
-struct ClusterNavApp: App {
-    @State private var model = AppModel.shared
-    @Environment(\.scenePhase) private var scenePhase
-
-    init() {
+/// Makes the model, and with it the map, once UIKit is running. SwiftUI creates the `App` before that, and a map
+/// made so early has touch recognizers without the part that holds touches back: a later tap or pinch then crashed
+/// in `_delayTouchesForEvent:inPhase:`. iOS also comes through here when it starts the app for the bike, without a window.
+@MainActor
+final class LaunchDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         TripDefaults.turnOnOnce(history: AppModel.shared.history, tracks: AppModel.shared.tracks)
         RideActions.blockRoad = { AppModel.shared.blockRoadFromLockScreen() }
         RideActions.skipStop = { AppModel.shared.skipFromLockScreen(stop: $0) }
+        return true
     }
+}
+
+/// Must not touch `AppModel.shared` itself: see `LaunchDelegate`.
+struct ClusterNavApp: App {
+    @UIApplicationDelegateAdaptor(LaunchDelegate.self) private var launch
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
-        WindowGroup {
-            RootView(onboarding: model.needsOnboarding)
-                .environment(model)
-                .onOpenURL { model.handleOpenURL($0) }
-        }
+        WindowGroup { ModelView() }
         .onChange(of: scenePhase) { _, phase in
+            let model = AppModel.shared
             if phase == .background, model.mode == .simulation, model.isRiding { SimulatedRideTime.begin() }
             guard phase == .active else { return }
             SimulatedRideTime.end()
@@ -54,6 +60,16 @@ struct ClusterNavApp: App {
             model.foregroundSafetyCheck()
             model.checkShareInbox()
         }
+    }
+}
+
+/// Its body runs only once there is a window.
+private struct ModelView: View {
+    var body: some View {
+        let model = AppModel.shared
+        RootView(onboarding: model.needsOnboarding)
+            .environment(model)
+            .onOpenURL { model.handleOpenURL($0) }
     }
 }
 

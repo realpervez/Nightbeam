@@ -44,6 +44,27 @@ final class N160TabsUITests: XCTestCase {
         keep(app, "4b-licence")
     }
 
+    /// The map was once made before UIKit was running, and the first held-back touch ended the app.
+    func testZoomingTheMapKeepsTheAppRunning() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments += ["-hasCompletedOnboarding", "YES", "-simulationMode", "YES", "-disableLiveActivity", "YES"]
+        app.launch()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 20))
+        let map = app.maps.firstMatch
+        XCTAssertTrue(map.waitForExistence(timeout: 10))
+        let spot = map.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        for _ in 0..<3 {
+            map.pinch(withScale: 2.5, velocity: 3)
+            map.pinch(withScale: 0.4, velocity: -3)
+            spot.tap()
+            spot.doubleTap()
+            spot.press(forDuration: 0.05, thenDragTo: map.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.35)))
+            XCTAssertEqual(app.state, .runningForeground)
+        }
+        keep(app, "2b-map-zoomed")
+    }
+
     private func keep(_ app: XCUIApplication, _ name: String) {
         let picture = XCTAttachment(screenshot: app.screenshot())
         picture.name = name
