@@ -248,7 +248,7 @@ struct RideRecapDetailView: View {
             Text("This stops recording this summary if the ride is still in progress. The GPS track and exported copies are not deleted.")
         }
         .fileExporter(isPresented: $showingExporter, document: exportDocument,
-                      contentTypes: [RideRecapGPXDocument.contentType], defaultFilename: "ClusterNav-ride.gpx") { result in
+                      contentTypes: [RideRecapGPXDocument.contentType], defaultFilename: "Nightbeam-ride.gpx") { result in
             exportDocument = nil
             if case .failure(let error) = result {
                 let failure = error as NSError

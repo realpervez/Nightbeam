@@ -338,7 +338,7 @@ struct AppModelProviderTests {
             Issue.record("expected location permission failure, got \(gated.stage)")
             return
         }
-        #expect(message == "Location access is off. Enable it in Settings > N160 Cluster > Location.")
+        #expect(message == "Location access is off. Enable it in Settings > Nightbeam > Location.")
         #expect(spy.routeRequests == 0)
     }
 

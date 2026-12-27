@@ -200,7 +200,7 @@ struct DestinationPicker: View {
                 } header: {
                     Text("Ride plans")
                 } footer: {
-                    Text("A plan keeps the destination, stops and route choices. The route itself is calculated fresh from where you are, and Avoid tolls and Avoid highways are set to the plan's choices. Sharing sends the places and their names; a friend opens the file in ClusterNav.")
+                    Text("A plan keeps the destination, stops and route choices. The route itself is calculated fresh from where you are, and Avoid tolls and Avoid highways are set to the plan's choices. Sharing sends the places and their names; a friend opens the file in Nightbeam.")
                 }
             }
 
@@ -229,7 +229,7 @@ struct DestinationPicker: View {
             Section {
                 EmptyView()
             } footer: {
-                Text("Copy a place from Apple Maps, Google Maps or WhatsApp and paste it here, or use Share → N160 Cluster.")
+                Text("Copy a place from Apple Maps, Google Maps or WhatsApp and paste it here, or use Share → Nightbeam.")
             }
         }
     }

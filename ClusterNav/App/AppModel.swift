@@ -1175,7 +1175,7 @@ final class AppModel {
         if group.relayHost == nil { return "This build has no relay for group rides yet. relay/README.md explains how to set one up." }
         if mode == .simulation { return "Turn off Simulation mode to ride with a group." }
         switch locationAuthorization() {
-        case .denied, .restricted: return "Location access is off. Enable it in Settings > N160 Cluster > Location."
+        case .denied, .restricted: return "Location access is off. Enable it in Settings > Nightbeam > Location."
         default: return nil
         }
     }
@@ -1683,7 +1683,7 @@ final class AppModel {
             switch locationAuthorization() {
             case .denied, .restricted:
                 record(.permission(.locationDenied))
-                refuseRoute(reason, pending: pending, message: "Location access is off. Enable it in Settings > N160 Cluster > Location.")
+                refuseRoute(reason, pending: pending, message: "Location access is off. Enable it in Settings > Nightbeam > Location.")
                 return
             case .notDetermined:
                 locationManager.requestWhenInUseAuthorization()
@@ -2405,7 +2405,7 @@ final class AppModel {
         // Starting would close its recording for good.
         if recoveryOffer != nil { return "Resume or discard your unfinished ride first." }
         switch locationAuthorization() {
-        case .denied, .restricted: return "Location access is off. Enable it in Settings > N160 Cluster > Location."
+        case .denied, .restricted: return "Location access is off. Enable it in Settings > Nightbeam > Location."
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
             return "Allow location access when asked, then try again."

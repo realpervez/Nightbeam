@@ -123,7 +123,7 @@ struct DiagnosticsView: View {
                     }
 
                     Section {
-                        ShareLink(item: DiagnosticFile(text: model.diagnosticsExport()), preview: SharePreview("ClusterNav log")) {
+                        ShareLink(item: DiagnosticFile(text: model.diagnosticsExport()), preview: SharePreview("Nightbeam log")) {
                             Label("Share diagnostics", systemImage: "square.and.arrow.up")
                         }
                         Button("Delete diagnostics log", role: .destructive) { model.clearDiagnostics() }

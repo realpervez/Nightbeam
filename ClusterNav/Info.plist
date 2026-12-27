@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>N160 Cluster</string>
+	<string>Nightbeam</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -63,15 +63,15 @@
 	<key>N250StatusProfile</key>
 	<string>$(N250_STATUS_PROFILE)</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>N160 Cluster connects to your motorcycle's dashboard to show turn arrows, distance and arrival time there. Directions on the phone work without it.</string>
+	<string>Nightbeam connects to your motorcycle's dashboard to show turn arrows, distance and arrival time there. Directions on the phone work without it.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>N160 Cluster uses the camera to scan your bike's documents. They stay on this iPhone.</string>
+	<string>Nightbeam uses the camera to scan your bike's documents. They stay on this iPhone.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>N160 Cluster uses Face ID to open your bike's documents.</string>
+	<string>Nightbeam uses Face ID to open your bike's documents.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>N160 Cluster keeps giving directions and updating your bike's dashboard while the phone is locked during a ride.</string>
+	<string>Nightbeam keeps giving directions and updating your bike's dashboard while the phone is locked during a ride.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>N160 Cluster uses your location to find routes and give directions while you ride, with the phone locked too. If you use them, it also records rides, shares your position in a group ride, and remembers where you parked.</string>
+	<string>Nightbeam uses your location to find routes and give directions while you ride, with the phone locked too. If you use them, it also records rides, shares your position in a group ride, and remembers where you parked.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

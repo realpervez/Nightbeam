@@ -36,7 +36,7 @@ final class DashboardInspector: NSObject {
         switch central.state {
         case .poweredOn: central.scanForPeripherals(withServices: nil)
         case .unknown, .resetting: break
-        default: step = .failed("Turn Bluetooth on and allow it for ClusterNav first.")
+        default: step = .failed("Turn Bluetooth on and allow it for Nightbeam first.")
         }
     }
 

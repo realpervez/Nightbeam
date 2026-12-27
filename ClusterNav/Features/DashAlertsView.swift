@@ -81,7 +81,7 @@ struct DashAlertsView: View {
     static let steps = [
         "In Shortcuts, open Automation and add one for notifications, with WhatsApp as the app.",
         "Choose to run it immediately, without asking.",
-        "Add the action Show a message on my dash from N160 Cluster.",
+        "Add the action Show a message on my dash from Nightbeam.",
         "For Sender, pick the notification's Title. Fill in Message with its Body only if you want the first words too.",
     ]
 }

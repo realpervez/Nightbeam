@@ -11,7 +11,7 @@ struct RemindersView: View {
                     Section { Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
                 if !model.reminders.notificationsAllowed {
-                    Section { Label("Notifications are off for N160 Cluster in iPhone Settings, so you won't be reminded.", systemImage: "bell.slash").foregroundStyle(.orange) }
+                    Section { Label("Notifications are off for Nightbeam in iPhone Settings, so you won't be reminded.", systemImage: "bell.slash").foregroundStyle(.orange) }
                 }
                 Section {
                     ForEach(BikeDue.allCases) { item in

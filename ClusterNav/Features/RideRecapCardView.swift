@@ -55,7 +55,7 @@ struct RideRecapCardView: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(card.date.formatted(date: .complete, time: .omitted)).font(.headline)
-                Text("ClusterNav").font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.6))
+                Text("Nightbeam").font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.6))
             }
             GeometryReader { geometry in
                 let side = min(geometry.size.width, geometry.size.height)

@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// "Share → N160 Cluster" from Apple Maps, Google Maps, WhatsApp and others. Finds a
+/// "Share → Nightbeam" from Apple Maps, Google Maps, WhatsApp and others. Finds a
 /// location or a group invitation in what was shared, leaves it for the app, and asks the
 /// rider to open ClusterNav (iOS does not let share extensions open their app).
 final class ShareViewController: UIViewController {
@@ -90,14 +90,14 @@ struct ShareView: View {
                 ProgressView("Reading location…")
             case .sent:
                 Image(systemName: "checkmark.circle.fill").font(.system(size: 56)).foregroundStyle(.green)
-                Text("Sent to ClusterNav").font(.title2.weight(.semibold))
-                Text("Open ClusterNav soon to keep it: until the app opens, a phone restart can lose it.")
+                Text("Sent to Nightbeam").font(.title2.weight(.semibold))
+                Text("Open Nightbeam soon to keep it: until the app opens, a phone restart can lose it.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
             case .failed:
                 Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 56)).foregroundStyle(.orange)
-                Text("Couldn't hand it to ClusterNav").font(.title2.weight(.semibold))
-                Text("Copy the link and paste it in ClusterNav instead.")
+                Text("Couldn't hand it to Nightbeam").font(.title2.weight(.semibold))
+                Text("Copy the link and paste it in Nightbeam instead.")
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
             case .noLocation:

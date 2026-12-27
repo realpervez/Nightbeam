@@ -6,6 +6,6 @@ struct DiagnosticFile: Transferable {
     let text: String
 
     static var transferRepresentation: some TransferRepresentation {
-        DataRepresentation(exportedContentType: .plainText) { Data($0.text.utf8) }.suggestedFileName("ClusterNav-log.txt")
+        DataRepresentation(exportedContentType: .plainText) { Data($0.text.utf8) }.suggestedFileName("Nightbeam-log.txt")
     }
 }

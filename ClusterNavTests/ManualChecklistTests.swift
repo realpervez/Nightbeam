@@ -52,7 +52,7 @@ struct ManualChecklistTests {
         #expect(reopened.result("reroute.wrongway") == .init(outcome: .asManual, note: "REROUTING shown"))
         #expect(reopened.tested(in: sections) == 1)
         let report = reopened.report(sections, appVersion: "1.0 (1)", statusProfile: .legacy55, consoleLog: "LOG")
-        #expect(report.hasPrefix("ClusterNav - manual checklist\n"))
+        #expect(report.hasPrefix("Nightbeam - manual checklist\n"))
         #expect(report.contains("Release gate: 0/8 as expected"))
         reopened.set("gate.rideEnd.link", outcome: .asManual)
         reopened.set("gate.rideEnd.display", outcome: .nothing)
