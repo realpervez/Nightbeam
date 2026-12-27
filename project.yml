@@ -12,8 +12,8 @@ settings:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     # Every upload to App Store Connect needs a higher CURRENT_PROJECT_VERSION.
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
 packages:
   RideCore:
     path: Packages/RideCore
@@ -51,7 +51,7 @@ targets:
     info:
       path: ClusterNav/Info.plist
       properties:
-        CFBundleDisplayName: ClusterNav
+        CFBundleDisplayName: N160 Cluster
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
@@ -73,9 +73,11 @@ targets:
               public.filename-extension: [gpx]
               public.mime-type: [application/gpx+xml]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSBluetoothAlwaysUsageDescription: ClusterNav connects to your motorcycle's dashboard to show turn arrows, distance and arrival time there. Directions on the phone work without it.
-        NSLocationWhenInUseUsageDescription: ClusterNav uses your location to find routes and give directions while you ride, with the phone locked too. If you use them, it also records rides, shares your position in a group ride, and remembers where you parked.
-        NSLocationAlwaysAndWhenInUseUsageDescription: ClusterNav keeps giving directions and updating your bike's dashboard while the phone is locked during a ride.
+        NSBluetoothAlwaysUsageDescription: N160 Cluster connects to your motorcycle's dashboard to show turn arrows, distance and arrival time there. Directions on the phone work without it.
+        NSLocationWhenInUseUsageDescription: N160 Cluster uses your location to find routes and give directions while you ride, with the phone locked too. If you use them, it also records rides, shares your position in a group ride, and remembers where you parked.
+        NSLocationAlwaysAndWhenInUseUsageDescription: N160 Cluster keeps giving directions and updating your bike's dashboard while the phone is locked during a ride.
+        NSCameraUsageDescription: N160 Cluster uses the camera to scan your bike's documents. They stay on this iPhone.
+        NSFaceIDUsageDescription: N160 Cluster uses Face ID to open your bike's documents.
         UIBackgroundModes: [bluetooth-central, location, audio]
         N250NavigationProvider: $(N250_NAV_PROVIDER)
         N250GoogleAPIKey: $(N250_GOOGLE_API_KEY)
@@ -103,7 +105,7 @@ targets:
     info:
       path: ClusterNavWidgets/Info.plist
       properties:
-        CFBundleDisplayName: ClusterNav
+        CFBundleDisplayName: N160 Cluster
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         N250AppGroup: group.$(N250_BUNDLE_ID)
@@ -124,7 +126,7 @@ targets:
     info:
       path: ClusterNavShare/Info.plist
       properties:
-        CFBundleDisplayName: ClusterNav
+        CFBundleDisplayName: N160 Cluster
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

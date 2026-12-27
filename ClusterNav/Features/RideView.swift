@@ -214,7 +214,7 @@ private struct StatusChips: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(model.bike.state.isReady ? "Bike connected" : "Bike not connected")
-        .accessibilityHint("Opens the Bike tab")
+        .accessibilityHint("Opens the Cluster Link tab")
         .accessibilityIdentifier("linkStatus")
         if model.mode == .simulation {
             Chip(text: "Simulation", systemImage: "testtube.2", tint: .purple)
@@ -420,7 +420,7 @@ private struct RouteChoice: View {
                 .alert("Name this ride plan", isPresented: $namingPlan) {
                     TextField("Name", text: $planName)
                     Button("Save") {
-                        planMessage = model.savePlan(named: planName) ?? "Saved. Find it under Ride plans on the Ride tab."
+                        planMessage = model.savePlan(named: planName) ?? "Saved. Find it under Ride plans on the Maps tab."
                     }
                     Button("Cancel", role: .cancel) {}
                 }

@@ -2,7 +2,7 @@ import RideCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// GPX routes on the Ride tab: import, ride either way, rename and remove.
+/// GPX routes on the Maps tab: import, ride either way, rename and remove.
 struct SavedRoutesSection: View {
     @Environment(AppModel.self) private var model
     @State private var importing = false

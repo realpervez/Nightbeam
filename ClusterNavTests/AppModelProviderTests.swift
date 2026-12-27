@@ -338,7 +338,7 @@ struct AppModelProviderTests {
             Issue.record("expected location permission failure, got \(gated.stage)")
             return
         }
-        #expect(message == "Location access is off. Enable it in Settings > ClusterNav > Location.")
+        #expect(message == "Location access is off. Enable it in Settings > N160 Cluster > Location.")
         #expect(spy.routeRequests == 0)
     }
 
@@ -449,11 +449,11 @@ struct AppModelProviderTests {
         model.propose(destination)
         model.confirmDestination(label: "", saveAsFavourite: false)
         spy.pendingRoute?(.success(spy.options))
-        #expect(model.diagnosticsLockReason == "A route is open on the Ride tab (Choose a route).")
-        #expect(model.clearTestFrame() == "A route is open on the Ride tab (Choose a route).")
-        #expect(model.sendConsoleFrame(TbtFrame.stop()) == "A route is open on the Ride tab (Choose a route).")
+        #expect(model.diagnosticsLockReason == "A route is open on the Maps tab (Choose a route).")
+        #expect(model.clearTestFrame() == "A route is open on the Maps tab (Choose a route).")
+        #expect(model.sendConsoleFrame(TbtFrame.stop()) == "A route is open on the Maps tab (Choose a route).")
         model.console.clearDashboard()
-        #expect(model.console.entries.first?.text == "Refused: A route is open on the Ride tab (Choose a route).")
+        #expect(model.console.entries.first?.text == "Refused: A route is open on the Maps tab (Choose a route).")
         model.endRideForDiagnostics()
         #expect(model.diagnosticsLockReason == nil)
         #expect(model.clearTestFrame() == "Bike not connected.")

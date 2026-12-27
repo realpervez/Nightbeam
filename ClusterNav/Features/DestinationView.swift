@@ -229,7 +229,7 @@ struct DestinationPicker: View {
             Section {
                 EmptyView()
             } footer: {
-                Text("Copy a place from Apple Maps, Google Maps or WhatsApp and paste it here, or use Share → ClusterNav.")
+                Text("Copy a place from Apple Maps, Google Maps or WhatsApp and paste it here, or use Share → N160 Cluster.")
             }
         }
     }

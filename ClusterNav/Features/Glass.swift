@@ -43,16 +43,22 @@ struct GlassGroup<Content: View>: View {
 struct RideBackdrop: View {
     @Environment(\.colorScheme) private var colorScheme
 
+    /// n160tbt's ambient colours: amber, sky and pink on cream, or cyan, amber and blue on near black.
     var body: some View {
-        let glow = colorScheme == .dark ? 0.34 : 0.20
+        let dark = colorScheme == .dark
         ZStack {
-            Color(.systemGroupedBackground)
-            RadialGradient(colors: [RideTheme.cobalt.opacity(glow), .clear], center: .topLeading,
-                           startRadius: 0, endRadius: 460)
-            RadialGradient(colors: [Color.cyan.opacity(glow * 0.55), .clear], center: .bottomTrailing,
-                           startRadius: 0, endRadius: 420)
+            LinearGradient(colors: dark ? [Color(red: 0.016, green: 0.024, blue: 0.039), Color(red: 0.035, green: 0.051, blue: 0.086)]
+                                        : [Color(red: 0.973, green: 0.965, blue: 0.945), Color(red: 0.937, green: 0.918, blue: 0.878)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            glow(dark ? .cyan.opacity(0.20) : .yellow.opacity(0.20), at: UnitPoint(x: 0.15, y: 0.12))
+            glow(dark ? .orange.opacity(0.12) : .cyan.opacity(0.18), at: UnitPoint(x: 0.86, y: 0.22))
+            glow(dark ? .blue.opacity(0.16) : .pink.opacity(0.10), at: UnitPoint(x: 0.5, y: 0.85))
         }
         .ignoresSafeArea()
+    }
+
+    private func glow(_ color: Color, at center: UnitPoint) -> some View {
+        RadialGradient(colors: [color, .clear], center: center, startRadius: 0, endRadius: 380)
     }
 }
 

@@ -328,7 +328,7 @@ final class SimulationUITests: XCTestCase {
     }
 
     func testBikeCheckWaitsForTheBikeAndTheRider() {
-        app.buttons["Bike"].tap()
+        app.buttons["Cluster Link"].tap()
         let link = app.buttons["bikeSetupLink"]
         XCTAssertTrue(link.waitForExistence(timeout: 5))
         link.tap()
@@ -336,7 +336,7 @@ final class SimulationUITests: XCTestCase {
         app.buttons["setupNext"].tap()
         XCTAssertTrue(app.staticTexts["Step 2 of 9: Connect"].waitForExistence(timeout: 5))
         app.buttons["setupNext"].tap()
-        XCTAssertTrue(app.staticTexts["Connect to the bike on the Bike tab first."].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts["Connect to the bike on the Cluster Link tab first."].waitForExistence(timeout: 5),
                       "no step is skipped without a connected bike")
     }
 
@@ -355,7 +355,7 @@ final class SimulationUITests: XCTestCase {
         XCTAssertFalse(oldHistory.exists, "Ride history no longer has an inline switch in Ride settings")
         app.buttons["Done"].tap()
 
-        let history = app.buttons["History"]
+        let history = app.buttons["Trips"]
         XCTAssertTrue(history.waitForExistence(timeout: 5))
         history.tap()
         let historySettings = app.buttons["historySettingsButton"]
@@ -470,9 +470,9 @@ final class RideTabUITests: XCTestCase {
 
         let tabs = app.tabBars.firstMatch
         XCTAssertTrue(tabs.waitForExistence(timeout: 5))
-        XCTAssertTrue(tabs.buttons["Ride"].exists)
-        XCTAssertTrue(tabs.buttons["Bike"].exists)
-        XCTAssertTrue(tabs.buttons["History"].exists)
+        XCTAssertTrue(tabs.buttons["Maps"].exists)
+        XCTAssertTrue(tabs.buttons["Cluster Link"].exists)
+        XCTAssertTrue(tabs.buttons["Trips"].exists)
         XCTAssertFalse(tabs.buttons["Map"].exists, "The map is embedded in Ride")
         XCTAssertEqual(tabs.buttons.count, 3)
         XCTAssertFalse(tabs.buttons["Diagnostics"].exists, "this launch starts with Diagnostics disabled")
@@ -488,13 +488,13 @@ final class RideTabUITests: XCTestCase {
         diagnostics.tap()
         XCTAssertTrue(app.buttons["bluetoothConsoleLink"].waitForExistence(timeout: 5))
 
-        app.buttons["Ride"].tap()
+        app.buttons["Maps"].tap()
         setDiagnostics(false, in: app)
         XCTAssertTrue(diagnostics.waitForNonExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["History"].exists)
+        XCTAssertTrue(app.buttons["Trips"].exists)
         app.terminate()
         app.launch()
-        XCTAssertTrue(app.buttons["History"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Trips"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Diagnostics"].exists, "Opting out should persist after relaunch")
     }
 
@@ -505,7 +505,7 @@ final class RideTabUITests: XCTestCase {
                                 "-rideTracksEnabled", "NO"]
         app.launch()
 
-        app.buttons["History"].tap()
+        app.buttons["Trips"].tap()
         let settings = app.buttons["historySettingsButton"]
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["historyRecapsLink"].exists)

@@ -2,7 +2,7 @@ import MapKit
 import SwiftUI
 import UIKit
 
-/// The one map behind the whole Ride tab. Panels float over it and report the
+/// The one map behind the whole Maps tab. Panels float over it and report the
 /// space they cover, so it is never rebuilt or resized between planning and riding.
 struct RideMap: View {
     @Environment(AppModel.self) private var model

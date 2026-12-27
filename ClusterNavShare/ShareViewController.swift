@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-/// "Share → ClusterNav" from Apple Maps, Google Maps, WhatsApp and others. Finds a
+/// "Share → N160 Cluster" from Apple Maps, Google Maps, WhatsApp and others. Finds a
 /// location or a group invitation in what was shared, leaves it for the app, and asks the
 /// rider to open ClusterNav (iOS does not let share extensions open their app).
 final class ShareViewController: UIViewController {

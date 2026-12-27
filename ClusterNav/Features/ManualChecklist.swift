@@ -116,7 +116,7 @@ final class ManualChecklist {
     private static func releaseGate() -> Section {
         func pair(_ id: String, _ title: String, how: String, link: String) -> [Check] {
             [Check(id: "gate.\(id).link", title: "\(title): what the app reports",
-                   expected: link, howTo: how + " Read the Dashboard line under the turn card on the Ride tab."),
+                   expected: link, howTo: how + " Read the Dashboard line under the turn card on the Maps tab."),
              Check(id: "gate.\(id).display", title: "\(title): what the dashboard shows",
                    expected: "The arrow and distance disappear from the bike's display within 10 s.",
                    howTo: how + " Watch the bike's display, not the phone, and note how many seconds it took.")]

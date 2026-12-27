@@ -11,7 +11,7 @@ final class RideRecapUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(app.staticTexts["simulationBadge"].waitForExistence(timeout: 10))
-        let history = app.buttons["History"]
+        let history = app.buttons["Trips"]
         XCTAssertTrue(history.waitForExistence(timeout: 10))
         history.tap()
 

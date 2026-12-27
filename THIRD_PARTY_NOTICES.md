@@ -2,6 +2,13 @@
 
 ClusterNav contains code that follows the projects below. Those parts keep the licences given here; everything else is under [ClusterNav's own licence](LICENSE.md).
 
+## n160tbt (look of the app)
+
+The colours, the tab layout, the dashboard test page and the picture of the bike (`n160-hero.jpg`) follow
+n160tbt by hyderus (https://github.com/hyderus/n160tbt, commit 1072ff1686d2a30d0f105c1b78d56b8a7b2bec44).
+Its README states "MIT License. Developed for Bajaj Pulsar N160 USD riders." It has no separate licence file.
+The MIT terms are the same as those printed under Ride Relay below.
+
 ## Ride Relay (protocol encoders)
 
 RideCore's TBT frame and general-status encoders are derived from Ride Relay

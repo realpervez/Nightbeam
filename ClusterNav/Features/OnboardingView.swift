@@ -50,7 +50,7 @@ struct OnboardingView: View {
         card("location.fill", "Location",
              "Finds routes and keeps directions going while you ride, with the phone locked too. It is also used to record rides if you turn that on, to share your position in a group ride you join, and to remember where you parked. iOS asks next.")
         card("antenna.radiowaves.left.and.right", "Bluetooth",
-             "Only for sending turn arrows to your bike's dashboard. iOS asks when you first look for your bike on the Bike tab. Directions work without it.")
+             "Only for sending turn arrows to your bike's dashboard. iOS asks when you first look for your bike on the Cluster Link tab. Directions work without it.")
         Text("Recorded rides and saved places stay on this phone. Apple Maps gets your position to find routes. You can change both choices in the iPhone's Settings.")
             .font(.footnote)
             .foregroundStyle(.secondary)

@@ -84,7 +84,7 @@ struct RideHistoryView: View {
         .navigationDestination(for: RideID.self) { id in
             RideRecapDetailView(id: id)
         }
-        .navigationTitle("History")
+        .navigationTitle("Trips")
         .searchable(text: $search, prompt: "Destination or date")
         .task { await model.tracks.findHighestPoints() }
         .toolbar {

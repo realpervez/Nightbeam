@@ -4,8 +4,8 @@ import UIKit
 enum RideTheme {
     static let cobalt = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.37, green: 0.58, blue: 0.92, alpha: 1)
-            : UIColor(red: 0.16, green: 0.32, blue: 0.65, alpha: 1)
+            ? UIColor(red: 0.13, green: 0.83, blue: 0.93, alpha: 1)
+            : UIColor(red: 0.05, green: 0.45, blue: 0.56, alpha: 1)
     })
     /// Text on cobalt.
     static let onCobalt = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
@@ -13,8 +13,9 @@ enum RideTheme {
     static let red = Color(red: 0.78, green: 0.13, blue: 0.16)
     /// Translucent card on a glass panel or the app backdrop.
     static let card = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.08) : UIColor(white: 1, alpha: 0.62)
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.08, green: 0.10, blue: 0.15, alpha: 0.72) : UIColor(white: 1, alpha: 0.62)
     })
+    static let cardEdge = Color(uiColor: UIColor { UIColor(white: 1, alpha: $0.userInterfaceStyle == .dark ? 0.13 : 0.84) })
     static let motion = Animation.spring(response: 0.42, dampingFraction: 0.86)
 }
 
@@ -34,6 +35,7 @@ struct ClusterNavApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        TripDefaults.turnOnOnce(history: AppModel.shared.history, tracks: AppModel.shared.tracks)
         RideActions.blockRoad = { AppModel.shared.blockRoadFromLockScreen() }
         RideActions.skipStop = { AppModel.shared.skipFromLockScreen(stop: $0) }
     }
@@ -76,6 +78,7 @@ private enum SimulatedRideTime {
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(Appearance.key) private var appearance = Appearance.system
     @State private var shortcutHandoff = SavedPlaceShortcutHandoff.shared
     @State private var shortcutMessage: String?
     @State private var onboarding: Bool
@@ -126,20 +129,24 @@ struct RootView: View {
         .onChange(of: model.spokenPlaces, initial: true) { _, _ in SavedPlaceAppShortcuts.updateAppShortcutParameters() }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .tint(RideTheme.cobalt)
+        .preferredColorScheme(appearance.scheme)
     }
 
     private var tabs: some View {
         @Bindable var model = model
         return TabView(selection: $model.selectedTab) {
-            RideView()
-                .tabItem { Label("Ride", systemImage: "location.north.line.fill") }
-                .tag(AppModel.Tab.ride)
             BikeView()
-                .tabItem { Label("Bike", systemImage: "antenna.radiowaves.left.and.right") }
+                .tabItem { Label("Cluster Link", systemImage: "antenna.radiowaves.left.and.right") }
                 .tag(AppModel.Tab.bike)
+            RideView()
+                .tabItem { Label("Maps", systemImage: "location.north.line.fill") }
+                .tag(AppModel.Tab.ride)
             NavigationStack { RideHistoryView() }
-                .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
+                .tabItem { Label("Trips", systemImage: "road.lanes") }
                 .tag(AppModel.Tab.history)
+            DocumentsView()
+                .tabItem { Label("Documents", systemImage: "doc.text.fill") }
+                .tag(AppModel.Tab.documents)
             if model.diagnosticsTabEnabled {
                 DiagnosticsView()
                     .tabItem { Label("Diagnostics", systemImage: "wrench.and.screwdriver") }

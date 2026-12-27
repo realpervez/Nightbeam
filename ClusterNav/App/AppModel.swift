@@ -59,7 +59,7 @@ final class AppModel {
     }
 
     enum Tab: Hashable {
-        case ride, bike, history, diagnostics
+        case ride, bike, history, documents, diagnostics
     }
 
     enum RideStage: Equatable {
@@ -686,11 +686,11 @@ final class AppModel {
     /// Why test frames and the console are refused right now, in the rider's words.
     var diagnosticsLockReason: String? {
         switch stage {
-        case .requesting: return "A route is being calculated on the Ride tab."
-        case .preview: return "A route is open on the Ride tab (Choose a route)."
-        case .navigating: return "A ride is in progress on the Ride tab."
-        case .atStop: return "A ride is paused at its stop on the Ride tab."
-        case .freeRide: return "A ride is in progress on the Ride tab."
+        case .requesting: return "A route is being calculated on the Maps tab."
+        case .preview: return "A route is open on the Maps tab (Choose a route)."
+        case .navigating: return "A ride is in progress on the Maps tab."
+        case .atStop: return "A ride is paused at its stop on the Maps tab."
+        case .freeRide: return "A ride is in progress on the Maps tab."
         case .choosing, .confirming, .failed:
             return navigationState == .active || navigationState == .rerouting ? "Navigation is still active." : nil
         }
@@ -1161,7 +1161,7 @@ final class AppModel {
         if group.relayHost == nil { return "This build has no relay for group rides yet. relay/README.md explains how to set one up." }
         if mode == .simulation { return "Turn off Simulation mode to ride with a group." }
         switch locationAuthorization() {
-        case .denied, .restricted: return "Location access is off. Enable it in Settings > ClusterNav > Location."
+        case .denied, .restricted: return "Location access is off. Enable it in Settings > N160 Cluster > Location."
         default: return nil
         }
     }
@@ -1669,7 +1669,7 @@ final class AppModel {
             switch locationAuthorization() {
             case .denied, .restricted:
                 record(.permission(.locationDenied))
-                refuseRoute(reason, pending: pending, message: "Location access is off. Enable it in Settings > ClusterNav > Location.")
+                refuseRoute(reason, pending: pending, message: "Location access is off. Enable it in Settings > N160 Cluster > Location.")
                 return
             case .notDetermined:
                 locationManager.requestWhenInUseAuthorization()
@@ -2029,7 +2029,7 @@ final class AppModel {
         }.value
         guard let parsed else { return hidingEnds ? "Too little is left to follow without the start and end."
             : "This recording is too short or has too many gaps to follow." }
-        return routes.add(parsed, fallbackName: name, now: clock.wallNow) ?? "Saved. Find it under GPX routes on the Ride tab."
+        return routes.add(parsed, fallbackName: name, now: clock.wallNow) ?? "Saved. Find it under GPX routes on the Maps tab."
     }
 
     private func refuseRoute(_ reason: RouteReason, pending: PendingDestination, message: String) {
@@ -2391,7 +2391,7 @@ final class AppModel {
         // Starting would close its recording for good.
         if recoveryOffer != nil { return "Resume or discard your unfinished ride first." }
         switch locationAuthorization() {
-        case .denied, .restricted: return "Location access is off. Enable it in Settings > ClusterNav > Location."
+        case .denied, .restricted: return "Location access is off. Enable it in Settings > N160 Cluster > Location."
         case .notDetermined:
             locationManager.requestWhenInUseAuthorization()
             return "Allow location access when asked, then try again."

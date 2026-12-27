@@ -65,7 +65,7 @@ struct BikeSetupView: View {
             Label("Park the bike. Ignition on, engine off. Don't do this while riding.", systemImage: "parkingsign.circle")
         case .connect:
             LinkStatusRow(state: model.bike.state)
-            Text("Connect on the Bike tab if needed, then tap Next.").foregroundStyle(.secondary)
+            Text("Connect on the Cluster Link tab if needed, then tap Next.").foregroundStyle(.secondary)
         case .link:
             LabeledContent("Navigation channel", value: setup.report.gatt.label)
             LabeledContent("Writes", value: setup.report.writeMode)

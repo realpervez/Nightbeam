@@ -15,6 +15,11 @@ struct BikeView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    ClusterHero(name: model.bike.rememberedBikeName, connected: model.bike.state.isReady)
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
                 Group {
                 Section {
                     if model.bike.isSwitching {
@@ -125,6 +130,12 @@ struct BikeView: View {
 
                 Section {
                     NavigationLink {
+                        ClusterTestView()
+                    } label: {
+                        Label("Test the dash", systemImage: "arrow.turn.up.right")
+                    }
+                    .accessibilityIdentifier("clusterTestLink")
+                    NavigationLink {
                         BikeSetupView()
                     } label: {
                         Label("Check this bike", systemImage: "checklist.checked")
@@ -162,7 +173,8 @@ struct BikeView: View {
             }
             .rideListStyle()
             .animation(.snappy, value: model.bike.state)
-            .navigationTitle("Bike")
+            .navigationTitle("Cluster Link")
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { AppearanceMenu() } }
         }
         .sensoryFeedback(.success, trigger: model.bike.state.isReady) { wasReady, isReady in
             !wasReady && isReady

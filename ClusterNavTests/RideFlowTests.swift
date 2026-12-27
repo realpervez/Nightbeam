@@ -809,7 +809,7 @@ struct BikeSetupTests {
         setup.next()
         #expect(setup.step == .connect)
         setup.next()
-        #expect(setup.step == .connect && setup.message == "Connect to the bike on the Bike tab first.")
+        #expect(setup.step == .connect && setup.message == "Connect to the bike on the Cluster Link tab first.")
         var report = BikeCapabilityReport(appVersion: "1", calibration: BikeCapabilityReport.calibration, date: Date())
         report.gatt = .pass
         report.clearTransport = .pass
