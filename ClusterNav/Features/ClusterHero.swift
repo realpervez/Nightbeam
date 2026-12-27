@@ -7,6 +7,8 @@ struct ClusterHero: View {
     let connected: Bool
     /// Artwork from n160tbt (MIT); see THIRD_PARTY_NOTICES.md.
     private static let picture = UIImage(named: "n160-hero.jpg")
+    /// Shown so a rider can tell whether an update arrived.
+    private static let build = "Build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")"
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
@@ -25,6 +27,12 @@ struct ClusterHero: View {
                 }
             }
             .padding(16)
+        }
+        .overlay(alignment: .topTrailing) {
+            Text(Self.build).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.85))
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(.black.opacity(0.45), in: Capsule())
+                .padding(12)
         }
         .frame(height: 210)
         .frame(maxWidth: .infinity)

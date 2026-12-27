@@ -305,7 +305,7 @@ struct AppleProviderAdapterTests {
         #expect(abs(ys[0] - ys[1]) > clear.height * 0.5, "the route should use the space it has: \(ys)")
     }
 
-    @Test func sharedSectionsHaveSeparateAccessiblePointedCallouts() throws {
+    @Test func sharedSectionsHaveSeparateAccessiblePointedCallouts() async throws {
         let end = FakeDirections.point(origin, x: 0, y: 700)
         let line = [origin, end]
         let route = try prepare([candidate(id: 1, line: line), candidate(id: 2, line: line, seconds: 240)])
@@ -344,6 +344,8 @@ struct AppleProviderAdapterTests {
         #expect(view.centerOffset.y == -view.bounds.height / 2)
         #expect(button.bounds.height >= 44)
         button.sendActions(for: .touchUpInside)
+        #expect(selected == nil, "the map is left alone while UIKit still handles the touch")
+        for _ in 0..<1_000 where selected == nil { await Task.yield() }
         #expect(selected == 2, "the callout is selectable even where the lines coincide")
     }
 
@@ -364,7 +366,7 @@ struct AppleProviderAdapterTests {
         #expect(view.center == CGPoint(x: 200, y: 300))
     }
 
-    @Test func previewCleanupDoesNotRemoveOtherMapContentOrAffectActiveGuidance() throws {
+    @Test func previewCleanupDoesNotRemoveOtherMapContentOrAffectActiveGuidance() async throws {
         let line = [origin, FakeDirections.point(origin, x: 0, y: 500)]
         let route = try prepare([candidate(id: 3, line: line), candidate(id: 4, line: line)])
         let map = try configuredMap()
@@ -381,6 +383,7 @@ struct AppleProviderAdapterTests {
         #expect(map.annotations.compactMap { $0 as? RoutePreviewAnnotation }.isEmpty)
         #expect(map.annotations.contains { $0 === other })
         staleButton.sendActions(for: .touchUpInside)
+        for _ in 0..<100 { await Task.yield() }
         #expect(selections == 0)
         provider.startGuidance()
         #expect(map.overlays.count == 1)
@@ -412,6 +415,7 @@ struct AppleProviderAdapterTests {
             .first { ($0.delegate as AnyObject?) === provider })
         let longPress = try #require(map.gestureRecognizers?.first { $0 is UILongPressGestureRecognizer })
         #expect(!tap.cancelsTouchesInView)
+        #expect(!tap.delaysTouchesEnded && !longPress.delaysTouchesEnded, "holding touches back crashed UIKit")
         #expect(provider.gestureRecognizer(tap, shouldRecognizeSimultaneouslyWith: longPress))
         provider.recenter()
         #expect(map.overlays.count == 1)

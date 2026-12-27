@@ -161,9 +161,13 @@ final class AppleNavigationProvider: NSObject, LiveNavigationProvider {
         groupLayer.onSelect = { [weak self] in self?.focusOnRider($0) }
         mapView.showsUserLocation = false
         mapView.pointOfInterestFilter = .excludingAll
-        mapView.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(longPressed(_:))))
+        let longPress = UILongPressGestureRecognizer(target: self, action: #selector(longPressed(_:)))
+        // UIKit crashed holding back a touch (nil in _delayTouchesForEvent), and neither gesture needs that.
+        longPress.delaysTouchesEnded = false
+        mapView.addGestureRecognizer(longPress)
         let routeTap = UITapGestureRecognizer(target: self, action: #selector(routeTapped(_:)))
         routeTap.cancelsTouchesInView = false
+        routeTap.delaysTouchesEnded = false
         routeTap.delegate = self
         mapView.addGestureRecognizer(routeTap)
         self.location.onSamples = { [weak self] in self?.received($0) }
@@ -1028,14 +1032,23 @@ final class AppleNavigationProvider: NSObject, LiveNavigationProvider {
 
     @objc private func routeTapped(_ gesture: UITapGestureRecognizer) {
         guard gesture.state == .ended else { return }
-        selectPreviewRoute(at: gesture.location(in: mapView))
+        let point = gesture.location(in: mapView)
+        afterTouch { $0.selectPreviewRoute(at: point) }
     }
 
     @objc private func longPressed(_ gesture: UILongPressGestureRecognizer) {
         guard gesture.state == .began else { return }
         let point = mapView.convert(gesture.location(in: mapView), toCoordinateFrom: mapView)
         if let coordinate = Coordinate(latitude: point.latitude, longitude: point.longitude) {
-            onLongPress?(coordinate)
+            afterTouch { $0.onLongPress?(coordinate) }
+        }
+    }
+
+    /// Choosing a route or place removes map labels and panels. That waits until UIKit is done with
+    /// the touch, so a view is never taken away from under a finger that is still being handled.
+    private func afterTouch(_ change: @escaping @MainActor (AppleNavigationProvider) -> Void) {
+        Task { @MainActor [weak self] in
+            if let self { change(self) }
         }
     }
 }
@@ -1063,7 +1076,7 @@ extension AppleNavigationProvider: MKMapViewDelegate {
         guard let route = annotation as? RoutePreviewAnnotation else { return nil }
         return MainActor.assumeIsolated {
             let view = RoutePreviewAnnotationView(annotation: route)
-            view.onSelect = { [weak self] in self?.selectPreviewRoute(handle: route.handle, option: route.option.id) }
+            view.onSelect = { [weak self] in self?.afterTouch { $0.selectPreviewRoute(handle: route.handle, option: route.option.id) } }
             return view
         }
     }

@@ -330,7 +330,7 @@ final class SimulationUITests: XCTestCase {
     func testBikeCheckWaitsForTheBikeAndTheRider() {
         app.buttons["Cluster Link"].tap()
         let link = app.buttons["bikeSetupLink"]
-        XCTAssertTrue(link.waitForExistence(timeout: 5))
+        XCTAssertTrue(reveal(link))
         link.tap()
         XCTAssertTrue(app.staticTexts["Step 1 of 9: Park safely"].waitForExistence(timeout: 5))
         app.buttons["setupNext"].tap()
@@ -474,7 +474,8 @@ final class RideTabUITests: XCTestCase {
         XCTAssertTrue(tabs.buttons["Cluster Link"].exists)
         XCTAssertTrue(tabs.buttons["Trips"].exists)
         XCTAssertFalse(tabs.buttons["Map"].exists, "The map is embedded in Ride")
-        XCTAssertEqual(tabs.buttons.count, 3)
+        XCTAssertTrue(tabs.buttons["Documents"].exists)
+        XCTAssertEqual(tabs.buttons.count, 4)
         XCTAssertFalse(tabs.buttons["Diagnostics"].exists, "this launch starts with Diagnostics disabled")
         setDiagnostics(true, in: app)
         XCTAssertTrue(tabs.buttons["Diagnostics"].waitForExistence(timeout: 5))
