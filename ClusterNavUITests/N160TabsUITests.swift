@@ -30,6 +30,12 @@ final class N160TabsUITests: XCTestCase {
         let unlock = app.buttons["unlockDocuments"]
         XCTAssertTrue(unlock.waitForExistence(timeout: 10))
         unlock.tap()
+        // iOS, not the app, asks for the passcode; the simulator accepts any.
+        let passcode = XCUIApplication(bundleIdentifier: "com.apple.springboard").secureTextFields.firstMatch
+        if passcode.waitForExistence(timeout: 10) {
+            passcode.tap()
+            passcode.typeText("1234\n")
+        }
         let licence = app.buttons["document-licence"]
         XCTAssertTrue(licence.waitForExistence(timeout: 10))
         keep(app, "4-documents")

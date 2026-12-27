@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: n160-${{ github.ref }}
+  group: n160-${{ github.sha }}
   cancel-in-progress: true
 
 defaults:
@@ -18,7 +18,7 @@ defaults:
 
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       APP: build/DerivedData/Build/Products/Debug-iphoneos/ClusterNav.app
@@ -59,7 +59,7 @@ jobs:
           if-no-files-found: error
 
   core:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -75,7 +75,7 @@ jobs:
           - { name: unit, only: "-only-testing:ClusterNavTests" }
           - { name: screens, only: "-only-testing:ClusterNavUITests/N160TabsUITests -only-testing:ClusterNavUITests/SmokeUITests" }
           - { name: ui, only: "-only-testing:ClusterNavUITests -skip-testing:ClusterNavUITests/N160TabsUITests -skip-testing:ClusterNavUITests/SmokeUITests" }
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
