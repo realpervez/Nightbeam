@@ -76,7 +76,8 @@ jobs:
           - { name: screens, only: "-only-testing:ClusterNavUITests/N160TabsUITests -only-testing:ClusterNavUITests/SmokeUITests" }
           # iOS shares the hand-off of a link only between apps signed by one team, and nothing is signed here.
           - { name: ui, only: "-only-testing:ClusterNavUITests -skip-testing:ClusterNavUITests/N160TabsUITests -skip-testing:ClusterNavUITests/SmokeUITests -skip-testing:ClusterNavUITests/SimulationUITests/testSharedLinkFromAnotherProcessOpensConfirmation" }
-    runs-on: macos-15-intel
+    # Not Intel: there the simulator draws the map so slowly that the app waits for it, for minutes at times.
+    runs-on: macos-15
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
